@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "presentacion-web-colaboracion-maullidos",
+    "fecha": "2026-12-22",
+    "autor": "Catty",
+    "asociaciones": [
+      "gatetes",
+      "maullidos-urbanos"
+    ],
+    "temas": [
+      "web",
+      "comunidad"
+    ],
+    "titulo": {
+      "es": "Estrenamos web: alimentadores que colaboran con Maullidos Urbanos",
+      "ca": "Estrenem web: alimentadors que col·laboren amb Maullidos Urbanos"
+    },
+    "resumen": {
+      "es": "Gatetes del Barrio ya tiene casa digital para difundir adopciones, noticias del Garraf y el trabajo de las colonias de Mas Alba, siempre de la mano de Maullidos Urbanos.",
+      "ca": "Gatetes del Barrio ja té casa digital per difondre adopcions, notícies del Garraf i la feina de les colònies de Mas Alba, sempre de la mà de Maullidos Urbanos."
+    }
+  },
+  {
+    "slug": "que-es-ces-colonias-mas-alba",
+    "fecha": "2026-12-22",
+    "autor": "Catty",
+    "asociaciones": [
+      "gatetes",
+      "maullidos-urbanos"
+    ],
+    "temas": [
+      "ces",
+      "colonias"
+    ],
+    "titulo": {
+      "es": "Qué es el CES y cómo cuidamos las colonias de Mas Alba",
+      "ca": "Què és el CES i com cuidem les colònies de Mas Alba"
+    },
+    "resumen": {
+      "es": "Capturar, esterilizar y retornar: así se controla una colonia sin hacer daño, con alimentadores registrados y sin publicar ubicaciones exactas.",
+      "ca": "Capturar, esterilitzar i retornar: així es controla una colònia sense fer mal, amb alimentadors registrats i sense publicar ubicacions exactes."
+    }
+  },
+  {
+    "slug": "como-ayudar",
+    "fecha": "2026-12-22",
+    "autor": "Catty",
+    "asociaciones": [
+      "maullidos-urbanos",
+      "gatetes"
+    ],
+    "temas": [
+      "ayuda",
+      "adopciones"
+    ],
+    "titulo": {
+      "es": "Cómo ayudar: adoptar, acoger, difundir o donar 1 euro",
+      "ca": "Com ajudar: adoptar, acollir, difondre o donar 1 euro"
+    },
+    "resumen": {
+      "es": "Cuatro formas reales de ayudar a los gatos de Sant Pere de Ribes, desde compartir una ficha hasta el Teaming de Maullidos Urbanos.",
+      "ca": "Quatre formes reals d'ajudar els gats de Sant Pere de Ribes, des de compartir una fitxa fins al Teaming de Maullidos Urbanos."
+    }
+  }
+]

@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · Gatetes del Barrio</title><meta name="description" content="Blog de Gatetes del Barrio: colonias de Mas Alba, CES, adopciones y colaboración con Maullidos Urbanos.">
+<link rel="stylesheet" href="blog.css"></head><body>
+<header><a class="logo" href="/">GATETES DEL BARRIO</a>
+<div data-lang="es"><h1>Blog</h1><p>Colonias, CES, adopciones y vida de barrio en Sant Pere de Ribes.</p></div>
+<div data-lang="ca" hidden><h1>Blog</h1><p>Colònies, CES, adopcions i vida de barri a Sant Pere de Ribes.</p></div>
+<button onclick="setLang('es')">ES</button> <button onclick="setLang('ca')">CA</button></header>
+<main><nav class="filtros" aria-label="Filtros">
+<button data-filtro="todo" aria-pressed="true">Todo</button>
+<button data-filtro="gatetes" aria-pressed="false">Gatetes</button>
+<button data-filtro="maullidos-urbanos" aria-pressed="false">Maullidos Urbanos</button>
+<button data-filtro="ces" aria-pressed="false">#ces</button>
+<button data-filtro="adopciones" aria-pressed="false">#adopciones</button>
+<button data-filtro="ayuda" aria-pressed="false">#ayuda</button></nav>
+<article class="card" data-asociaciones="gatetes maullidos-urbanos" data-temas="web comunidad">
+<p class="meta"><time datetime="2026-12-22">2026-12-22</time> · Catty</p>
+<h2 data-lang="es"><a href="entradas/presentacion-web-colaboracion-maullidos/">Estrenamos web: alimentadores que colaboran con Maullidos Urbanos</a></h2><h2 data-lang="ca" hidden><a href="entradas/presentacion-web-colaboracion-maullidos/">Estrenem web: alimentadors que col·laboren amb Maullidos Urbanos</a></h2>
+<div class="tags"><a class="asoc-tag" data-asociacion="gatetes" href="#asociacion-gatetes"><span class="asoc-tag__logo" aria-hidden="true">G</span>Gatetes del Barrio</a><a class="asoc-tag" data-asociacion="maullidos-urbanos" href="#asociacion-maullidos-urbanos"><span class="asoc-tag__logo" aria-hidden="true">MU</span>Maullidos Urbanos</a><a class="tag" href="#tema-web">#web</a><a class="tag" href="#tema-comunidad">#comunidad</a></div>
+<p data-lang="es">Gatetes del Barrio ya tiene casa digital para difundir adopciones, noticias del Garraf y el trabajo de las colonias de Mas Alba, siempre de la mano de Maullidos Urbanos.</p><p data-lang="ca" hidden>Gatetes del Barrio ja té casa digital per difondre adopcions, notícies del Garraf i la feina de les colònies de Mas Alba, sempre de la mà de Maullidos Urbanos.</p></article>
+<article class="card" data-asociaciones="gatetes maullidos-urbanos" data-temas="ces colonias">
+<p class="meta"><time datetime="2026-12-22">2026-12-22</time> · Catty</p>
+<h2 data-lang="es"><a href="entradas/que-es-ces-colonias-mas-alba/">Qué es el CES y cómo cuidamos las colonias de Mas Alba</a></h2><h2 data-lang="ca" hidden><a href="entradas/que-es-ces-colonias-mas-alba/">Què és el CES i com cuidem les colònies de Mas Alba</a></h2>
+<div class="tags"><a class="asoc-tag" data-asociacion="gatetes" href="#asociacion-gatetes"><span class="asoc-tag__logo" aria-hidden="true">G</span>Gatetes del Barrio</a><a class="asoc-tag" data-asociacion="maullidos-urbanos" href="#asociacion-maullidos-urbanos"><span class="asoc-tag__logo" aria-hidden="true">MU</span>Maullidos Urbanos</a><a class="tag" href="#tema-ces">#ces</a><a class="tag" href="#tema-colonias">#colonias</a></div>
+<p data-lang="es">Capturar, esterilizar y retornar: así se controla una colonia sin hacer daño, con alimentadores registrados y sin publicar ubicaciones exactas.</p><p data-lang="ca" hidden>Capturar, esterilitzar i retornar: així es controla una colònia sense fer mal, amb alimentadors registrats i sense publicar ubicacions exactes.</p></article>
+<article class="card" data-asociaciones="maullidos-urbanos gatetes" data-temas="ayuda adopciones">
+<p class="meta"><time datetime="2026-12-22">2026-12-22</time> · Catty</p>
+<h2 data-lang="es"><a href="entradas/como-ayudar/">Cómo ayudar: adoptar, acoger, difundir o donar 1 euro</a></h2><h2 data-lang="ca" hidden><a href="entradas/como-ayudar/">Com ajudar: adoptar, acollir, difondre o donar 1 euro</a></h2>
+<div class="tags"><a class="asoc-tag" data-asociacion="maullidos-urbanos" href="#asociacion-maullidos-urbanos"><span class="asoc-tag__logo" aria-hidden="true">MU</span>Maullidos Urbanos</a><a class="asoc-tag" data-asociacion="gatetes" href="#asociacion-gatetes"><span class="asoc-tag__logo" aria-hidden="true">G</span>Gatetes del Barrio</a><a class="tag" href="#tema-ayuda">#ayuda</a><a class="tag" href="#tema-adopciones">#adopciones</a></div>
+<p data-lang="es">Cuatro formas reales de ayudar a los gatos de Sant Pere de Ribes, desde compartir una ficha hasta el Teaming de Maullidos Urbanos.</p><p data-lang="ca" hidden>Quatre formes reals d'ajudar els gats de Sant Pere de Ribes, des de compartir una fitxa fins al Teaming de Maullidos Urbanos.</p></article>
+</main><footer>Gatetes del Barrio · <span data-lang="es">Alimentadores colaboradores, no asociación.</span><span data-lang="ca" hidden>Alimentadors col·laboradors, no associació.</span></footer>
+<script>
+function setLang(l){document.querySelectorAll('[data-lang]').forEach(e=>e.hidden=e.dataset.lang!==l);document.documentElement.lang=l;}
+document.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filtro]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.filtro;document.querySelectorAll('article.card').forEach(c=>c.hidden=f!=='todo'&&!(c.dataset.asociaciones+' '+c.dataset.temas).split(' ').includes(f));});
+</script></body></html>
