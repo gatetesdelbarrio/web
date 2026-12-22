@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veterinarios y urgencias · Gatetes del Barrio</title>
+<style>
+:root{--cian:#00A3D8;--negro:#111;--blanco:#fff;--gris:#eef4f7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--negro);background:var(--gris)}
+header{background:var(--negro);color:var(--blanco);padding:1.2rem}header h1{margin:.2rem 0}.logo{display:inline-block;background:var(--cian);color:#fff;font-weight:800;border-radius:999px;padding:.35rem .8rem}
+main{max-width:980px;margin:auto;padding:1rem}.card{background:#fff;border-radius:16px;padding:1rem;margin:1rem 0;box-shadow:0 2px 10px #0001}
+.urgente{border:3px solid var(--cian)}.tel{display:inline-block;background:var(--cian);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.55rem 1rem;margin:.25rem .25rem .25rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}small{color:#444}button{border:2px solid var(--cian);background:#fff;border-radius:999px;padding:.4rem .9rem;font-weight:700;cursor:pointer}
+[hidden]{display:none!important}footer{padding:1rem;text-align:center;color:#444}
+</style></head><body>
+<header><span class="logo">GATETES DEL BARRIO</span>
+<div data-lang="es"><h1>Veterinarios y urgencias</h1><p>Sant Pere de Ribes y Garraf. Llama siempre antes de desplazarte: los horarios pueden cambiar en festivos.</p></div>
+<div data-lang="ca" hidden><h1>Veterinaris i urgències</h1><p>Sant Pere de Ribes i Garraf. Truca sempre abans de desplaçar-te: els horaris poden canviar en festius.</p></div>
+<button onclick="setLang('es')">ES</button> <button onclick="setLang('ca')">CA</button></header>
+<main>
+<section class="card urgente">
+<div data-lang="es"><h2>Urgencia ahora</h2><p>Si un gato está herido, sangra, respira mal, ha sido atropellado o está en peligro inmediato, llama a un hospital 24 h y, si hay riesgo para personas o tráfico, al 112.</p></div>
+<div data-lang="ca" hidden><h2>Urgència ara</h2><p>Si un gat està ferit, sagna, respira malament, ha estat atropellat o està en perill immediat, truca a un hospital 24 h i, si hi ha risc per a persones o trànsit, al 112.</p></div>
+<p><a class="tel" href="tel:+34938148943">AniCura Mima'ns 24 h · 938 14 89 43</a>
+<a class="tel" href="tel:+34938940108">Hospital Veterinari Sitges 24 h · 938 94 01 08</a>
+<a class="tel" href="tel:112">112</a></p>
+</section>
+<section><div data-lang="es"><h2>Hospitales 24 horas</h2></div><div data-lang="ca" hidden><h2>Hospitals 24 hores</h2></div>
+<div class="grid">
+<article class="card"><h3>AniCura Mima'ns Hospital Veterinari</h3><p>Rambla del Garraf, 84, 08812 Les Roquetes / Sant Pere de Ribes</p><p data-lang="es">Urgencias 24 h, todos los días. Clínica 9:00–21:00 según su web.</p><p data-lang="ca" hidden>Urgències 24 h, cada dia. Clínica 9:00–21:00 segons el seu web.</p><a class="tel" href="tel:+34938148943">938 14 89 43</a></article>
+<article class="card"><h3>Hospital Veterinari Sitges</h3><p>Ctra. de Pruelles, 26, 08870 Sitges</p><p data-lang="es">Urgencias 24 h, 365 días, según su web.</p><p data-lang="ca" hidden>Urgències 24 h, 365 dies, segons el seu web.</p><a class="tel" href="tel:+34938940108">938 94 01 08</a> <a class="tel" href="tel:+34611247467">611 247 467</a></article>
+</div></section>
+<section><div data-lang="es"><h2>Veterinarios en Sant Pere de Ribes</h2></div><div data-lang="ca" hidden><h2>Veterinaris a Sant Pere de Ribes</h2></div>
+<div class="grid">
+<article class="card"><h3>Consultori Veterinari Sant Pere (Kifle)</h3><p>C/ Salvador Dalí, 57, 08810 Sant Pere de Ribes</p><p>L–V 10:00–13:30 y 17:00–20:00 · S 10:00–13:30</p><a class="tel" href="tel:+34938963068">938 96 30 68</a></article>
+<article class="card"><h3>RibesVet</h3><p>C/ Jaume Balmes, 87, bajos, 08810 Sant Pere de Ribes</p><p>L–V 10:00–13:30 y 17:00–20:30 · S 10:00–13:30</p><a class="tel" href="tel:+34938961003">938 96 10 03</a></article>
+<article class="card"><h3>ULAVET Clínica Veterinària</h3><p>C/ Pep Ventura, 65, 08810 Sant Pere de Ribes</p><p data-lang="es">L–V 9:00–20:00 · S 9:00–14:00 según su web; otros directorios publican horario partido. Confirmar.</p><p data-lang="ca" hidden>Dl–Dv 9:00–20:00 · Ds 9:00–14:00 segons el seu web; altres directoris publiquen horari partit. Confirmar.</p><a class="tel" href="tel:+34931741035">931 74 10 35</a> <a class="tel" href="tel:+34611092251">611 092 251</a></article>
+</div>
+<p><small data-lang="es">Información orientativa recopilada de fuentes públicas el 22/12/2026. No prometemos precios, disponibilidad ni aceptación de gatos de colonia: cada centro decide según el caso. Pregunta antes de capturar o trasladar.</small>
+<small data-lang="ca" hidden>Informació orientativa recollida de fonts públiques el 22/12/2026. No prometem preus, disponibilitat ni acceptació de gats de colònia: cada centre decideix segons el cas. Pregunta abans de capturar o traslladar.</small></p>
+</section>
+<section class="card">
+<div data-lang="es"><h2>¿Has encontrado un gato?</h2>
+<h3>Herido o enfermo</h3><p>Acércate despacio, sin perseguirlo. Si puedes hacerlo con seguridad, ponlo en un transportín o caja ventilada con una toalla y llama a un veterinario u hospital 24 h. No le des medicación humana ni comida si está muy mal. Haz foto y anota lugar y hora.</p>
+<h3>Perdido o abandonado</h3><p>Si se deja tocar, mira si lleva chapa. Un veterinario puede leer el microchip gratis. Avisa a la Policía Local o al Ayuntamiento del municipio donde lo has encontrado: ellos activan la recogida con el CAAD. No lo alejes de la zona sin avisar, porque su familia puede buscarlo allí.</p>
+<h3>Una camada</h3><p>No la separes de la madre sin observar antes: la madre puede estar buscando comida y volver. Mantén distancia, vigila unas horas si no hay peligro y pide consejo a Maullidos Urbanos o a un veterinario. Si están fríos, heridos, en peligro o la madre no vuelve, actúa y llama.</p>
+<h3>Gato de colonia con la oreja marcada</h3><p>La muesca en la oreja suele indicar que ya está esterilizado por CES/CER. Si está sano, déjalo tranquilo y no lo alimentes fuera de los puntos de la colonia. Si está herido o enfermo, sí necesita ayuda.</p></div>
+<div data-lang="ca" hidden><h2>Has trobat un gat?</h2>
+<h3>Ferit o malalt</h3><p>Acosta-t'hi a poc a poc, sense perseguir-lo. Si ho pots fer amb seguretat, posa'l en un transportí o caixa ventilada amb una tovallola i truca a un veterinari o hospital 24 h. No li donis medicació humana ni menjar si està molt malament. Fes foto i anota lloc i hora.</p>
+<h3>Perdut o abandonat</h3><p>Si es deixa tocar, mira si porta xapa. Un veterinari pot llegir el microxip gratuïtament. Avisa la Policia Local o l'Ajuntament del municipi on l'has trobat: ells activen la recollida amb el CAAD. No l'allunyis de la zona sense avisar, perquè la seva família el pot buscar allà.</p>
+<h3>Una camada</h3><p>No la separis de la mare sense observar abans: la mare pot estar buscant menjar i tornar. Mantén distància, vigila unes hores si no hi ha perill i demana consell a Maullidos Urbanos o a un veterinari. Si estan freds, ferits, en perill o la mare no torna, actua i truca.</p>
+<h3>Gat de colònia amb l'orella marcada</h3><p>La osca a l'orella sol indicar que ja està esterilitzat per CES/CER. Si està sa, deixa'l tranquil i no l'alimentis fora dels punts de la colònia. Si està ferit o malalt, sí que necessita ajuda.</p></div>
+<p><a class="tel" href="tel:+34900700091">Policía Local urgencias · 900 700 091</a>
+<a class="tel" href="tel:+34938967337">Policía Local Ribes · 938 967 337</a>
+<a class="tel" href="tel:+34938967300">Ayuntamiento · 938 967 300</a></p>
+</section>
+<section class="card"><h2>CAAD Penedès</h2>
+<p data-lang="es">Centre d'Acollida d'Animals Domèstics de la Mancomunitat Penedès-Garraf: recoge perros, gatos y hurones perdidos o abandonados de los municipios adheridos, a petición del ayuntamiento correspondiente. Camí de la Pedrera, s/n, 08720 Vilafranca del Penedès.</p>
+<p data-lang="ca" hidden>Centre d'Acollida d'Animals Domèstics de la Mancomunitat Penedès-Garraf: recull gossos, gats i fures perduts o abandonats dels municipis adherits, a petició de l'ajuntament corresponent. Camí de la Pedrera, s/n, 08720 Vilafranca del Penedès.</p>
+<p>L–V: <span data-lang="es">teléfono 9:00–14:00, adopciones/citas y urgencias veterinarias 9:00–19:00 con cita</span><span data-lang="ca" hidden>telèfon 9:00–14:00, adopcions/cites i urgències veterinàries 9:00–19:00 amb cita</span> · S 9:00–13:00 · D adopciones 10:00–13:00</p>
+<a class="tel" href="tel:+34931312230">93 131 22 30</a> <a class="tel" href="mailto:caad@mancomunitat.cat">caad@mancomunitat.cat</a>
+</section>
+<section class="card"><h2>Maullidos Urbanos Save Me</h2>
+<p data-lang="es">Asociación oficial de Sant Pere de Ribes y Les Roquetes con la que colabora Gatetes del Barrio: colonias, CER, rescates, acogidas y adopciones. Gatetes difunde y ayuda; la valoración y formalización de adopciones corresponden a la asociación.</p>
+<p data-lang="ca" hidden>Associació oficial de Sant Pere de Ribes i Les Roquetes amb què col·labora Gatetes del Barrio: colònies, CER, rescats, acollides i adopcions. Gatetes difon i ajuda; la valoració i formalització d'adopcions corresponen a l'associació.</p>
+<p><a class="tel" href="https://www.teaming.net/maullidosurbanossaveme">Teaming de Maullidos</a>
+<a class="tel" href="https://www.instagram.com/maullidosurbanos.saveme/">Instagram @maullidosurbanos.saveme</a></p>
+</section>
+</main>
+<footer>Gatetes del Barrio · <span data-lang="es">Alimentadores colaboradores, no asociación. Confirma siempre horarios por teléfono.</span><span data-lang="ca" hidden>Alimentadors col·laboradors, no associació. Confirma sempre els horaris per telèfon.</span></footer>
+<script>
+function setLang(l){document.querySelectorAll('[data-lang]').forEach(e=>e.hidden=e.dataset.lang!==l);document.documentElement.lang=l;}
+</script></body></html>
