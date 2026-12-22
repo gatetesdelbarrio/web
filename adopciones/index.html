@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adopciones · Gatetes del Barrio</title>
+<meta name="description" content="Cuestionario de solicitud de adopción de Gatetes del Barrio, Sant Pere de Ribes.">
+<!--
+  LISTO PARA PUBLICAR — autorizado por Oscar el 2026-12-22.
+  - Sección de cuestionario de adopción para la web pública.
+  - >>> PEGAR AQUÍ ABAJO, en ENDPOINT_ADOPCIONES, la URL /exec del Apps
+    Script «Gatetes · Solicitudes de adopción» tras desplegarlo. <<<
+    Hasta pegarla, el envío está desactivado (modo vista previa).
+  - Hoja privada de destino: «Gatetes · Solicitudes de adopción (privado)»
+    id 1S8Kp9lGkqesqZXxDwwAVSO6vC78JvfjuTkdpcrinQZE (solo equipo).
+  - No reutilizar el conector de la zona privada: este cuestionario es
+    público y usa un endpoint solo-escritura, sin lectura de datos.
+-->
+<style>
+  :root{
+    --cyan:#00A3D8; --cyan-dark:#0077A3; --cyan-soft:#E1F3FB; --mist:#DCE9F0;
+    --ink:#101418; --ink-soft:#3D4A54; --bg:#FFFFFF; --bg-soft:#F2F8FB;
+    --card:#FFFFFF; --line:#D8E6EE; --shadow:0 10px 30px rgba(0,119,163,.12);
+    --radius:22px; --error:#B3261E; --ok:#137333;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --cyan:#22B8EC; --cyan-dark:#5CCBF2; --cyan-soft:#0C2E3E; --mist:#1B3542;
+      --ink:#F2F7FA; --ink-soft:#B9CBD6; --bg:#0B161C; --bg-soft:#0F1F28;
+      --card:#12262F; --line:#1E3A47; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --error:#F2B8B5; --ok:#A6DAB5; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);
+    background:var(--bg);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+  .brand{font-weight:900;letter-spacing:.02em}
+  .brand span{color:var(--cyan-dark)}
+  .lang{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:transparent;color:var(--ink-soft);font:inherit;
+    font-weight:800;font-size:.82rem;padding:7px 14px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--cyan);color:#fff}
+  .kicker{font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+    font-size:.78rem;color:var(--cyan-dark);margin:18px 0 8px}
+  h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+  .lead{color:var(--ink-soft);font-size:1.05rem;margin:0 0 24px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:14px;margin:0 0 28px;padding:0;list-style:none}
+  .steps li{background:var(--bg-soft);border:1.5px solid var(--line);
+    border-radius:var(--radius);padding:16px}
+  .steps .num{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+    background:var(--cyan);color:#fff;font-weight:900;margin-bottom:8px}
+  .steps p{margin:0;color:var(--ink-soft);font-size:.93rem}
+  form{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px}
+  fieldset{border:0;margin:0 0 22px;padding:0}
+  legend{font-weight:900;font-size:1.05rem;margin-bottom:12px;padding:0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-weight:700;font-size:.94rem;margin-bottom:5px}
+  .hint{font-weight:400;color:var(--ink-soft);font-size:.86rem}
+  input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);
+    border:2px solid var(--line);border-radius:14px;padding:11px 13px}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--cyan-soft);
+    border-color:var(--cyan)}
+  .field{margin-bottom:14px}
+  .radio-row{display:flex;flex-wrap:wrap;gap:8px}
+  .radio-row label{display:inline-flex;align-items:center;gap:7px;font-weight:700;
+    border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;margin:0}
+  .radio-row input{width:auto}
+  .privacy{background:var(--cyan-soft);border-radius:16px;padding:18px;margin-bottom:18px}
+  .privacy h2{font-size:1rem;margin:0 0 8px}
+  .privacy p{margin:0 0 8px;color:var(--ink-soft);font-size:.93rem}
+  .privacy p:last-child{margin-bottom:0}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-weight:600}
+  .check input{width:auto;margin-top:4px;flex:0 0 auto}
+  .hp{position:absolute;left:-9999px;top:-9999px}
+  .btn{display:inline-flex;justify-content:center;width:100%;border:0;cursor:pointer;
+    font:inherit;font-weight:900;font-size:1.02rem;border-radius:999px;padding:15px 22px;
+    background:var(--cyan);color:#fff;box-shadow:0 8px 20px rgba(0,163,216,.35)}
+  .btn:hover{background:var(--cyan-dark)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .msg{display:none;border-radius:14px;padding:14px 16px;margin-top:16px;font-weight:700}
+  .msg.ok{display:block;background:var(--cyan-soft);color:var(--ok)}
+  .msg.err{display:block;background:var(--cyan-soft);color:var(--error)}
+  .demo{display:none;background:var(--ink);color:var(--bg);border-radius:14px;
+    padding:12px 16px;font-weight:700;margin-bottom:18px}
+  footer{color:var(--ink-soft);font-size:.9rem;margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">GATETES <span>DEL BARRIO</span></div>
+    <div class="lang" role="group" aria-label="Idioma / Idioma">
+      <button type="button" id="lang-es" aria-pressed="true">ES</button>
+      <button type="button" id="lang-ca" aria-pressed="false">CA</button>
+    </div>
+  </div>
+
+  <p class="kicker" data-i18n="kicker"></p>
+  <h1 data-i18n="title"></h1>
+  <p class="lead" data-i18n="lead"></p>
+
+  <ol class="steps">
+    <li><span class="num">1</span><p data-i18n="step1"></p></li>
+    <li><span class="num">2</span><p data-i18n="step2"></p></li>
+    <li><span class="num">3</span><p data-i18n="step3"></p></li>
+    <li><span class="num">4</span><p data-i18n="step4"></p></li>
+    <li><span class="num">5</span><p data-i18n="step5"></p></li>
+  </ol>
+
+  <div class="demo" id="demo-note"></div>
+
+  <form id="form-adopcion" novalidate>
+    <div class="hp" aria-hidden="true">
+      <label>Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <fieldset>
+      <legend data-i18n="fs_contact"></legend>
+      <div class="grid">
+        <div class="field">
+          <label for="nombre" data-i18n="f_nombre"></label>
+          <input id="nombre" name="nombre" type="text" required maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email" data-i18n="f_email"></label>
+          <input id="email" name="email" type="email" required maxlength="120" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="telefono"><span data-i18n="f_telefono"></span>
+            <span class="hint" data-i18n="optional"></span></label>
+          <input id="telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="municipio" data-i18n="f_municipio"></label>
+          <input id="municipio" name="municipio" type="text" required maxlength="80" autocomplete="address-level2">
+          <span class="hint" data-i18n="f_municipio_hint"></span>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="fs_cat"></legend>
+      <div class="field">
+        <label for="gato_interes" data-i18n="f_gato"></label>
+        <input id="gato_interes" name="gato_interes" type="text" required maxlength="80">
+        <span class="hint" data-i18n="f_gato_hint"></span>
+      </div>
+      <div class="field">
+        <label data-i18n="f_otros"></label>
+        <div class="radio-row">
+          <label><input type="radio" name="otros_animales" value="no" required><span data-i18n="opt_no"></span></label>
+          <label><input type="radio" name="otros_animales" value="gatos"><span data-i18n="opt_gatos"></span></label>
+          <label><input type="radio" name="otros_animales" value="perros"><span data-i18n="opt_perros"></span></label>
+          <label><input type="radio" name="otros_animales" value="otros"><span data-i18n="opt_otros"></span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="f_experiencia"></label>
+        <div class="radio-row">
+          <label><input type="radio" name="experiencia" value="si" required><span data-i18n="opt_si"></span></label>
+          <label><input type="radio" name="experiencia" value="no"><span data-i18n="opt_no_exp"></span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="fs_home"></legend>
+      <div class="grid">
+        <div class="field">
+          <label for="vivienda" data-i18n="f_vivienda"></label>
+          <select id="vivienda" name="vivienda" required>
+            <option value=""></option>
+            <option value="piso" data-i18n="opt_piso"></option>
+            <option value="casa" data-i18n="opt_casa"></option>
+            <option value="otro" data-i18n="opt_otro"></option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="protecciones" data-i18n="f_protecciones"></label>
+          <select id="protecciones" name="protecciones" required>
+            <option value=""></option>
+            <option value="si" data-i18n="opt_prot_si"></option>
+            <option value="en_proceso" data-i18n="opt_prot_proceso"></option>
+            <option value="no" data-i18n="opt_prot_no"></option>
+          </select>
+          <span class="hint" data-i18n="f_protecciones_hint"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="mensaje"><span data-i18n="f_mensaje"></span>
+          <span class="hint" data-i18n="optional"></span></label>
+        <textarea id="mensaje" name="mensaje" rows="4" maxlength="1500"></textarea>
+        <span class="hint" data-i18n="f_mensaje_hint"></span>
+      </div>
+    </fieldset>
+
+    <div class="privacy">
+      <h2 data-i18n="privacy_title"></h2>
+      <p data-i18n="privacy_1"></p>
+      <p data-i18n="privacy_2"></p>
+      <p data-i18n="privacy_3"></p>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="mayor_edad" required>
+      <span data-i18n="check_edad"></span>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="consentimiento" required>
+      <span data-i18n="check_consent"></span>
+    </label>
+
+    <button class="btn" type="submit" id="btn-enviar" data-i18n="submit"></button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </form>
+
+  <footer data-i18n="footer"></footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   >>> PEGAR AQUÍ la URL /exec del Apps Script de adopciones <<<
+   (proyecto «Gatetes · Solicitudes de adopción», solo escritura;
+   hoja privada id 1S8Kp9lGkqesqZXxDwwAVSO6vC78JvfjuTkdpcrinQZE)
+   Vacía = modo vista previa: no se envía ni se guarda nada.
+   ============================================================ */
+var ENDPOINT_ADOPCIONES = "";
+
+var T = {
+  es: {
+    kicker: "Adopciones",
+    title: "Cuestionario de solicitud de adopción",
+    lead: "Cuéntanos un poco sobre ti y tu hogar. Solo pedimos lo necesario para valorar la adopción y poder responderte; nada de lo que escribas se publica.",
+    step1: "Rellenas este cuestionario.",
+    step2: "Te contactamos para una llamada o entrevista.",
+    step3: "Visita o encuentro para conocer al gato.",
+    step4: "Contrato de adopción y entrega.",
+    step5: "Seguimiento posterior, para acompañaros.",
+    fs_contact: "Tus datos de contacto",
+    f_nombre: "Nombre", f_email: "Correo electrónico", f_telefono: "Teléfono",
+    optional: "(opcional)",
+    f_municipio: "Municipio donde vivirá el gato",
+    f_municipio_hint: "Solo el municipio, no tu dirección.",
+    fs_cat: "El gato",
+    f_gato: "¿Qué gato te interesa?",
+    f_gato_hint: "Su nombre, o «aún no lo sé» si quieres que te orientemos.",
+    f_otros: "¿Conviven otros animales en casa?",
+    opt_no: "No", opt_gatos: "Sí, gatos", opt_perros: "Sí, perros", opt_otros: "Sí, otros",
+    f_experiencia: "¿Has convivido antes con gatos?",
+    opt_si: "Sí", opt_no_exp: "No, sería el primero",
+    fs_home: "Tu hogar", f_vivienda: "Tipo de vivienda",
+    opt_piso: "Piso", opt_casa: "Casa", opt_otro: "Otro",
+    f_protecciones: "Ventanas y balcón",
+    opt_prot_si: "Con protección (redes o mosquiteras)",
+    opt_prot_proceso: "En proceso de ponerla",
+    opt_prot_no: "Sin protección",
+    f_protecciones_hint: "Nos ayuda a valorar la seguridad del gato; no es un examen.",
+    f_mensaje: "¿Algo más que quieras contarnos?",
+    f_mensaje_hint: "Por ejemplo, tu horario habitual o qué buscas en un compañero felino. Sin datos sensibles, por favor.",
+    privacy_title: "Tus datos, en claro",
+    privacy_1: "Usamos estos datos solo para gestionar tu solicitud de adopción y responderte. Los ve únicamente el equipo de adopciones de Gatetes del Barrio; no se publican, no se venden y no se usan para publicidad.",
+    privacy_2: "Los guardamos en una hoja privada mientras dure el proceso de adopción y el seguimiento. Puedes pedirnos en cualquier momento ver, corregir o borrar tus datos escribiendo a gatetesdelbarrio@gmail.com.",
+    privacy_3: "Si no quieres rellenar el cuestionario, puedes escribirnos a ese mismo correo.",
+    check_edad: "Soy mayor de edad.",
+    check_consent: "He leído lo anterior y acepto que el equipo de adopciones use mis datos para gestionar esta solicitud.",
+    submit: "Enviar solicitud",
+    footer: "Gatetes del Barrio · Sant Pere de Ribes · gatetesdelbarrio@gmail.com",
+    demo: "Vista previa: el envío aún no está activado, no se guarda nada.",
+    sending: "Enviando…",
+    ok: "¡Gracias! Tu solicitud ha llegado al equipo de adopciones. Te responderemos en cuanto podamos.",
+    err_required: "Revisa los campos: falta algo o el correo no parece válido.",
+    err_send: "No se ha podido enviar. Inténtalo de nuevo o escríbenos a gatetesdelbarrio@gmail.com."
+  },
+  ca: {
+    kicker: "Adopcions",
+    title: "Qüestionari de sol·licitud d'adopció",
+    lead: "Explica'ns una mica sobre tu i casa teva. Només demanem el necessari per valorar l'adopció i poder respondre't; res del que escriguis es publica.",
+    step1: "Omples aquest qüestionari.",
+    step2: "Et contactem per a una trucada o entrevista.",
+    step3: "Visita o trobada per conèixer el gat.",
+    step4: "Contracte d'adopció i lliurament.",
+    step5: "Seguiment posterior, per acompanyar-vos.",
+    fs_contact: "Les teves dades de contacte",
+    f_nombre: "Nom", f_email: "Correu electrònic", f_telefono: "Telèfon",
+    optional: "(opcional)",
+    f_municipio: "Municipi on viurà el gat",
+    f_municipio_hint: "Només el municipi, no la teva adreça.",
+    fs_cat: "El gat",
+    f_gato: "Quin gat t'interessa?",
+    f_gato_hint: "El seu nom, o «encara no ho sé» si vols que t'orientem.",
+    f_otros: "Conviuen altres animals a casa?",
+    opt_no: "No", opt_gatos: "Sí, gats", opt_perros: "Sí, gossos", opt_otros: "Sí, altres",
+    f_experiencia: "Has conviscut abans amb gats?",
+    opt_si: "Sí", opt_no_exp: "No, seria el primer",
+    fs_home: "Casa teva", f_vivienda: "Tipus d'habitatge",
+    opt_piso: "Pis", opt_casa: "Casa", opt_otro: "Altre",
+    f_protecciones: "Finestres i balcó",
+    opt_prot_si: "Amb protecció (xarxes o mosquiteres)",
+    opt_prot_proceso: "En procés de posar-la",
+    opt_prot_no: "Sense protecció",
+    f_protecciones_hint: "Ens ajuda a valorar la seguretat del gat; no és un examen.",
+    f_mensaje: "Alguna cosa més que ens vulguis explicar?",
+    f_mensaje_hint: "Per exemple, el teu horari habitual o què busques en un company felí. Sense dades sensibles, si us plau.",
+    privacy_title: "Les teves dades, en clar",
+    privacy_1: "Fem servir aquestes dades només per gestionar la teva sol·licitud d'adopció i respondre't. Les veu únicament l'equip d'adopcions de Gatetes del Barrio; no es publiquen, no es venen i no es fan servir per a publicitat.",
+    privacy_2: "Les guardem en un full privat mentre duri el procés d'adopció i el seguiment. Pots demanar-nos en qualsevol moment veure, corregir o esborrar les teves dades escrivint a gatetesdelbarrio@gmail.com.",
+    privacy_3: "Si no vols omplir el qüestionari, pots escriure'ns a aquest mateix correu.",
+    check_edad: "Soc major d'edat.",
+    check_consent: "He llegit l'anterior i accepto que l'equip d'adopcions faci servir les meves dades per gestionar aquesta sol·licitud.",
+    submit: "Enviar sol·licitud",
+    footer: "Gatetes del Barrio · Sant Pere de Ribes · gatetesdelbarrio@gmail.com",
+    demo: "Vista prèvia: l'enviament encara no està activat, no es guarda res.",
+    sending: "Enviant…",
+    ok: "Gràcies! La teva sol·licitud ha arribat a l'equip d'adopcions. Et respondrem tan aviat com puguem.",
+    err_required: "Revisa els camps: falta alguna cosa o el correu no sembla vàlid.",
+    err_send: "No s'ha pogut enviar. Torna-ho a provar o escriu-nos a gatetesdelbarrio@gmail.com."
+  }
+};
+
+var lang = "es";
+var startedAt = Date.now();
+
+function applyLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById("lang-es").setAttribute("aria-pressed", String(l === "es"));
+  document.getElementById("lang-ca").setAttribute("aria-pressed", String(l === "ca"));
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n");
+    if (T[l][key]) el.textContent = T[l][key];
+  });
+  var demo = document.getElementById("demo-note");
+  if (!ENDPOINT_ADOPCIONES) { demo.style.display = "block"; demo.textContent = T[l].demo; }
+}
+document.getElementById("lang-es").addEventListener("click", function () { applyLang("es"); });
+document.getElementById("lang-ca").addEventListener("click", function () { applyLang("ca"); });
+applyLang("es");
+
+document.getElementById("form-adopcion").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var form = ev.target, msg = document.getElementById("msg"),
+      btn = document.getElementById("btn-enviar");
+  msg.className = "msg"; msg.textContent = "";
+  if (!form.checkValidity()) {
+    msg.className = "msg err"; msg.textContent = T[lang].err_required;
+    form.reportValidity(); return;
+  }
+  if (!ENDPOINT_ADOPCIONES) {
+    msg.className = "msg err"; msg.textContent = T[lang].demo; return;
+  }
+  var data = { action: "solicitud_adopcion", idioma: lang,
+               segundos_relleno: Math.round((Date.now() - startedAt) / 1000) };
+  new FormData(form).forEach(function (v, k) { data[k] = v; });
+  data.mayor_edad = form.mayor_edad.checked;
+  data.consentimiento = form.consentimiento.checked;
+  btn.disabled = true; btn.textContent = T[lang].sending;
+  fetch(ENDPOINT_ADOPCIONES, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(data)
+  }).then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (res && res.ok) {
+        form.reset();
+        msg.className = "msg ok"; msg.textContent = T[lang].ok;
+      } else { throw new Error("respuesta no ok"); }
+    })
+    .catch(function () {
+      msg.className = "msg err"; msg.textContent = T[lang].err_send;
+    })
+    .finally(function () { btn.disabled = false; btn.textContent = T[lang].submit; });
+});
+</script>
+</body>
+</html>
