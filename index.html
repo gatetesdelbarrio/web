@@ -52,6 +52,15 @@
     nav.main a.cta-nav{display:inline-flex;background:var(--cyan);color:#fff}
   }
 
+  /* ---------- Banner de avisos (mercadillos y asociaciones amigas) ---------- */
+  .banner{background:linear-gradient(90deg,var(--cyan-dark),var(--cyan));color:#fff}
+  .banner-in{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .banner .tag{background:#fff;color:var(--cyan-dark);font-size:.72rem;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;flex:0 0 auto}
+  .banner p{margin:0;font-weight:700;font-size:.98rem;flex:1 1 260px}
+  .banner a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;
+    display:inline-flex;align-items:center;min-height:40px;flex:0 0 auto}
+
   /* ---------- Portada ---------- */
   .hero{background:linear-gradient(180deg,var(--cyan-soft),var(--bg) 88%);overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.02fr 1.25fr;gap:36px;align-items:center;padding:48px 0 40px}
@@ -155,6 +164,30 @@
   .story p{color:var(--ink-soft);margin:16px 0 0}
   @media (max-width:860px){ .story{grid-template-columns:1fr;gap:24px} }
 
+  /* Noticias */
+  .news-filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 26px}
+  .news-filters button{border:2px solid var(--line);background:var(--card);color:var(--ink-soft);
+    font:inherit;font-weight:800;font-size:.92rem;padding:9px 18px;border-radius:999px;
+    min-height:44px;cursor:pointer}
+  .news-filters button:hover{border-color:var(--cyan);color:var(--cyan-dark)}
+  .news-filters button[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#fff}
+  .news{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .news-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;gap:10px}
+  .news-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .scope{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--cyan-soft);color:var(--cyan-dark);padding:4px 11px;border-radius:999px}
+  .news-date{font-size:.86rem;font-weight:700;color:var(--ink-soft)}
+  .news-card h3{font-size:1.22rem}
+  .news-card p{margin:0;color:var(--ink-soft);font-size:.97rem;flex:1}
+  .news-source{font-size:.88rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:12px}
+  .news-source a{font-weight:800;color:var(--cyan-dark);text-decoration:none}
+  .news-source a:hover{text-decoration:underline}
+  .news-empty{display:none;background:var(--bg-soft);border:1.5px dashed var(--line);
+    border-radius:var(--radius);padding:26px;text-align:center;color:var(--ink-soft);font-weight:700}
+  .news-empty.show{display:block}
+  @media (max-width:860px){ .news{grid-template-columns:1fr} }
+
   /* Colaboramos con */
   #colaboramos{padding-bottom:0}
   .partner{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
@@ -199,6 +232,7 @@
       <a href="#adopta" data-es="Adopta" data-ca="Adopta">Adopta</a>
       <a href="#colonias" data-es="Colonias y CES" data-ca="Colònies i CER">Colonias y CES</a>
       <a href="#colabora" data-es="Colabora" data-ca="Col·labora">Colabora</a>
+      <a href="#noticias" data-es="Noticias" data-ca="Notícies">Noticias</a>
       <a href="#historias" data-es="Historias" data-ca="Històries">Historias</a>
       <a class="cta-nav" href="#contacto" data-es="Contacto" data-ca="Contacte">Contacto</a>
       <span class="lang" role="group" aria-label="Idioma / Idioma">
@@ -208,6 +242,17 @@
     </nav>
   </div>
 </header>
+
+<!-- ===== Banner de avisos: cambiar texto y enlace según el mercadillo o aviso del momento ===== -->
+<div class="banner">
+  <div class="wrap banner-in">
+    <span class="tag" data-es="Ejemplo" data-ca="Exemple">Ejemplo</span>
+    <p data-es="Mercadillo solidario de Maullidos Urbanos: aquí anunciaremos mercadillos y avisos de asociaciones amigas."
+       data-ca="Mercadet solidari de Maullidos Urbanos: aquí anunciarem mercadets i avisos d'associacions amigues.">Mercadillo solidario de Maullidos Urbanos: aquí anunciaremos mercadillos y avisos de asociaciones amigas.</p>
+    <a href="https://www.instagram.com/maullidosurbanos.saveme" target="_blank" rel="noopener"
+       data-es="Ver en Instagram →" data-ca="Veure a Instagram →">Ver en Instagram →</a>
+  </div>
+</div>
 
 <!-- ===== Portada ===== -->
 <div class="hero" id="inicio">
@@ -442,6 +487,71 @@
   </div>
 </section>
 
+<!-- ===== Noticias ===== -->
+<section class="block" id="noticias">
+  <div class="wrap">
+    <p class="kicker" data-es="Noticias" data-ca="Notícies">Noticias</p>
+    <h2 data-es="Bienestar animal, de cerca" data-ca="Benestar animal, de prop">Bienestar animal, de cerca</h2>
+    <p class="section-lead"
+       data-es="Seguimos lo que afecta a las colonias y a las personas alimentadoras en cada ámbito: del Ayuntamiento de Sant Pere de Ribes a Europa, siempre con fecha y fuente."
+       data-ca="Seguim el que afecta les colònies i les persones alimentadores en cada àmbit: de l'Ajuntament de Sant Pere de Ribes a Europa, sempre amb data i font.">Seguimos lo que afecta a las colonias y a las personas alimentadoras en cada ámbito: del Ayuntamiento de Sant Pere de Ribes a Europa, siempre con fecha y fuente.</p>
+
+    <div class="news-filters" role="group" aria-label="Filtrar noticias por ámbito">
+      <button type="button" data-scope="todas" aria-pressed="true" data-es="Todas" data-ca="Totes">Todas</button>
+      <button type="button" data-scope="municipal" aria-pressed="false" data-es="Municipal" data-ca="Municipal">Municipal</button>
+      <button type="button" data-scope="comarcal" aria-pressed="false" data-es="Comarcal / Provincial" data-ca="Comarcal / Provincial">Comarcal / Provincial</button>
+      <button type="button" data-scope="autonomico" aria-pressed="false" data-es="Autonómico" data-ca="Autonòmic">Autonómico</button>
+      <button type="button" data-scope="estatal" aria-pressed="false" data-es="Estatal" data-ca="Estatal">Estatal</button>
+      <button type="button" data-scope="europeo" aria-pressed="false" data-es="Europeo" data-ca="Europeu">Europeo</button>
+    </div>
+
+    <div class="news">
+      <article class="news-card" data-scope="municipal">
+        <div class="news-meta">
+          <span class="scope" data-es="Municipal" data-ca="Municipal">Municipal</span>
+          <span class="news-date">2026</span>
+        </div>
+        <h3 data-es="Convenio del Ayuntamiento con Maullidos Urbanos"
+            data-ca="Conveni de l'Ajuntament amb Maullidos Urbanos">Convenio del Ayuntamiento con Maullidos Urbanos</h3>
+        <p data-es="El Ayuntamiento de Sant Pere de Ribes mantiene en 2026 un convenio de 2.000 € con Maullidos Urbanos Save Me para la gestión de las colonias felinas del municipio, de las que forma parte la nuestra."
+           data-ca="L'Ajuntament de Sant Pere de Ribes manté el 2026 un conveni de 2.000 € amb Maullidos Urbanos Save Me per a la gestió de les colònies felines del municipi, de les quals forma part la nostra.">El Ayuntamiento de Sant Pere de Ribes mantiene en 2026 un convenio de 2.000 € con Maullidos Urbanos Save Me para la gestión de las colonias felinas del municipio, de las que forma parte la nuestra.</p>
+        <div class="news-source"><span data-es="Fuente: Ayuntamiento de Sant Pere de Ribes" data-ca="Font: Ajuntament de Sant Pere de Ribes">Fuente: Ayuntamiento de Sant Pere de Ribes</span></div>
+      </article>
+
+      <article class="news-card" data-scope="municipal">
+        <div class="news-meta">
+          <span class="scope" data-es="Municipal" data-ca="Municipal">Municipal</span>
+          <span class="news-date">2026</span>
+        </div>
+        <h3 data-es="Paqui Carrasquilla, regidora de Bienestar Animal"
+            data-ca="Paqui Carrasquilla, regidora de Benestar Animal">Paqui Carrasquilla, regidora de Bienestar Animal</h3>
+        <p data-es="Paqui Carrasquilla lleva la concejalía de Tenencia Responsable y Bienestar Animal en Sant Pere de Ribes: es la interlocutora municipal para colonias, alimentadoras y el convenio con Maullidos Urbanos. Seguiremos aquí los anuncios de su equipo."
+           data-ca="Paqui Carrasquilla porta la regidoria de Tinença Responsable i Benestar Animal a Sant Pere de Ribes: és la interlocutora municipal per a colònies, alimentadores i el conveni amb Maullidos Urbanos. Seguirem aquí els anuncis del seu equip.">Paqui Carrasquilla lleva la concejalía de Tenencia Responsable y Bienestar Animal en Sant Pere de Ribes: es la interlocutora municipal para colonias, alimentadoras y el convenio con Maullidos Urbanos. Seguiremos aquí los anuncios de su equipo.</p>
+        <div class="news-source"><span data-es="Fuente: Ayuntamiento de Sant Pere de Ribes" data-ca="Font: Ajuntament de Sant Pere de Ribes">Fuente: Ayuntamiento de Sant Pere de Ribes</span></div>
+      </article>
+
+      <article class="news-card" data-scope="municipal">
+        <div class="news-meta">
+          <span class="scope" data-es="Municipal" data-ca="Municipal">Municipal</span>
+          <span class="news-date" data-es="Octubre de 2026" data-ca="Octubre de 2026">Octubre de 2026</span>
+        </div>
+        <h3 data-es="Maullidos Urbanos, en el Mercat de Cava i Tapa"
+            data-ca="Maullidos Urbanos, al Mercat de Cava i Tapa">Maullidos Urbanos, en el Mercat de Cava i Tapa</h3>
+        <p data-es="Maullidos Urbanos participó con su mercadillo solidario en el Mercat de Cava i Tapa de Les Roquetes, para dar a conocer el trabajo con las colonias y recaudar fondos para los gatos."
+           data-ca="Maullidos Urbanos va participar amb el seu mercadet solidari al Mercat de Cava i Tapa de Les Roquetes, per donar a conèixer la feina amb les colònies i recaptar fons per als gats.">Maullidos Urbanos participó con su mercadillo solidario en el Mercat de Cava i Tapa de Les Roquetes, para dar a conocer el trabajo con las colonias y recaudar fondos para los gatos.</p>
+        <div class="news-source">
+          <span data-es="Fuente:" data-ca="Font:">Fuente:</span>
+          <a href="https://www.instagram.com/maullidosurbanos.saveme" target="_blank" rel="noopener">Instagram · @maullidosurbanos.saveme</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="news-empty" id="news-empty"
+       data-es="Todavía no hay noticias de este ámbito: lo seguimos de cerca y las iremos añadiendo aquí."
+       data-ca="Encara no hi ha notícies d'aquest àmbit: el seguim de prop i les anirem afegint aquí.">Todavía no hay noticias de este ámbito: lo seguimos de cerca y las iremos añadiendo aquí.</p>
+  </div>
+</section>
+
 <!-- ===== Colaboramos con ===== -->
 <section class="block" id="colaboramos">
   <div class="wrap">
@@ -497,6 +607,8 @@
             data-ca="Els gatets d'Adopcions són d'exemple (en Mel, la Bruma i en Tinta no existeixen).">Los gatitos de Adopciones son de ejemplo (Mel, Bruma y Tinta no existen).</li>
         <li data-es="El botón ES/CA de arriba ya traduce los textos principales: probadlo y decid si queréis la web bilingüe entera."
             data-ca="El botó ES/CA de dalt ja tradueix els textos principals: proveu-lo i decidiu si voleu la web bilingüe sencera.">El botón ES/CA de arriba ya traduce los textos principales: probadlo y decid si queréis la web bilingüe entera.</li>
+        <li data-es="Nuevo: banner superior para mercadillos y avisos (el de ahora es de ejemplo) y sección Noticias por ámbitos, con filtro. Las tres primeras noticias son reales; los demás ámbitos se irán llenando."
+            data-ca="Nou: banner superior per a mercadets i avisos (el d'ara és d'exemple) i secció Notícies per àmbits, amb filtre. Les tres primeres notícies són reals; la resta d'àmbits s'aniran omplint.">Nuevo: banner superior para mercadillos y avisos (el de ahora es de ejemplo) y sección Noticias por ámbitos, con filtro. Las tres primeras noticias son reales; los demás ámbitos se irán llenando.</li>
         <li data-es="Los enlaces de Instagram, TikTok, YouTube y Twitch ya son los reales. Falta el texto definitivo de la historia de Pipu."
             data-ca="Els enllaços d'Instagram, TikTok, YouTube i Twitch ja són els reals. Falta el text definitiu de la història d'en Pipu.">Los enlaces de Instagram, TikTok, YouTube y Twitch ya son los reales. Falta el texto definitivo de la historia de Pipu.</li>
       </ul>
@@ -528,6 +640,23 @@
     }
     btnEs.addEventListener('click', function(){ setLang('es'); });
     btnCa.addEventListener('click', function(){ setLang('ca'); });
+
+    var filterBtns = document.querySelectorAll('.news-filters button');
+    var cards = document.querySelectorAll('.news-card');
+    var empty = document.getElementById('news-empty');
+    filterBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var scope = btn.getAttribute('data-scope');
+        filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        var visible = 0;
+        cards.forEach(function(card){
+          var show = scope === 'todas' || card.getAttribute('data-scope') === scope;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (empty) empty.classList.toggle('show', visible === 0);
+      });
+    });
   })();
 </script>
 </body>
