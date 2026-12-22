@@ -536,6 +536,143 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
     </div>
   </section>
 
+  <!-- GESTIÓN REAL: calendario pienso, inventario y citas -->
+  <section class="block" id="gestion" aria-labelledby="gestionTitle">
+    <div class="sec-head">
+      <div>
+        <h2 id="gestionTitle" data-es="Pienso, inventario y citas" data-ca="Pinso, inventari i cites">Pienso, inventario y citas</h2>
+        <p data-es="Formularios reales para alimentadores invitados: calendario de entregas y turnos, aviso de pienso acabado, necesidades e inventario, y solicitud de citas veterinarias. Todo queda en la hoja privada con quién lo registra."
+           data-ca="Formularis reals per a alimentadors convidats: calendari de lliuraments i torns, avís de pinso acabat, necessitats i inventari, i sol·licitud de cites veterinàries. Tot queda al full privat amb qui ho registra.">Formularios reales para alimentadores invitados: calendario de entregas y turnos, aviso de pienso acabado, necesidades e inventario, y solicitud de citas veterinarias. Todo queda en la hoja privada con quién lo registra.</p>
+      </div>
+    </div>
+    <div class="panel registro-panel" style="margin-bottom:18px">
+      <label class="f" for="gesEmail" data-es="Tu correo de alimentador invitado" data-ca="El teu correu d'alimentador convidat">Tu correo de alimentador invitado</label>
+      <input class="f" id="gesEmail" type="email" required autocomplete="email" placeholder="correo@ejemplo.cat">
+      <button type="button" class="btn registro-btn" id="gesCargar" data-es="Cargar calendario, inventario y citas" data-ca="Carregar calendari, inventari i cites">Cargar calendario, inventario y citas</button>
+      <p class="registro-msg" id="gesMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="registro-grid">
+      <div class="panel registro-panel">
+        <h3 data-es="Calendario de pienso" data-ca="Calendari de pinso">Calendario de pienso</h3>
+        <form id="formCalendario" novalidate>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="calFecha" data-es="Fecha" data-ca="Data">Fecha</label>
+              <input class="f" id="calFecha" type="date" required>
+            </div>
+            <div>
+              <label class="f" for="calTipo" data-es="Tipo" data-ca="Tipus">Tipo</label>
+              <select class="f" id="calTipo">
+                <option value="entrega_maullidos" data-es="Entrega de Maullidos" data-ca="Lliurament de Maullidos">Entrega de Maullidos</option>
+                <option value="turno" data-es="Turno" data-ca="Torn">Turno</option>
+                <option value="recogida" data-es="Recogida" data-ca="Recollida">Recogida</option>
+                <option value="otro" data-es="Otro" data-ca="Altre">Otro</option>
+              </select>
+            </div>
+          </div>
+          <label class="f" for="calDesc" data-es="Descripción" data-ca="Descripció">Descripción</label>
+          <input class="f" id="calDesc" type="text" required maxlength="300" data-es-ph="Ej.: entrega mensual de pienso" data-ca-ph="Ex.: lliurament mensual de pinso" placeholder="Ej.: entrega mensual de pienso">
+          <label class="f" for="calResp" data-es="Responsable (opcional)" data-ca="Responsable (opcional)">Responsable (opcional)</label>
+          <input class="f" id="calResp" type="text" maxlength="120">
+          <label class="f" for="calNotas" data-es="Notas (opcional)" data-ca="Notes (opcional)">Notas (opcional)</label>
+          <textarea class="f" id="calNotas" maxlength="500"></textarea>
+          <button type="submit" class="btn registro-btn" data-es="Añadir al calendario" data-ca="Afegir al calendari">Añadir al calendario</button>
+          <p class="registro-msg" id="calMsg" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="feed-list" id="listaCalendario" style="margin-top:16px"></ul>
+      </div>
+      <div class="panel registro-panel">
+        <h3 data-es="Se me ha acabado el pienso" data-ca="Se m'ha acabat el pinso">Se me ha acabado el pienso</h3>
+        <p class="registro-hint" data-es="Un aviso rápido para coordinación, pensado para el móvil en la colonia." data-ca="Un avís ràpid per a coordinació, pensat per al mòbil a la colònia.">Un aviso rápido para coordinación, pensado para el móvil en la colonia.</p>
+        <form id="formPiensoAcabado" novalidate>
+          <label class="f" for="piaColonia" data-es="Colonia (opcional)" data-ca="Colònia (opcional)">Colonia (opcional)</label>
+          <select class="f colonia-select" id="piaColonia"><option value="">—</option></select>
+          <label class="f" for="piaNotas" data-es="Notas (opcional)" data-ca="Notes (opcional)">Notas (opcional)</label>
+          <textarea class="f" id="piaNotas" maxlength="500" data-es-ph="Ej.: queda para hoy, mañana no" data-ca-ph="Ex.: en queda per avui, demà no" placeholder="Ej.: queda para hoy, mañana no"></textarea>
+          <button type="submit" class="btn registro-btn" data-es="Marcar pienso acabado" data-ca="Marcar pinso acabat">Marcar pienso acabado</button>
+          <p class="registro-msg" id="piaMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="panel registro-panel">
+        <h3 data-es="Inventario y necesidades" data-ca="Inventari i necessitats">Inventario y necesidades</h3>
+        <form id="formInventario" novalidate>
+          <label class="f" for="invArticulo" data-es="Artículo" data-ca="Article">Artículo</label>
+          <input class="f" id="invArticulo" type="text" required maxlength="120" data-es-ph="Ej.: pastillas desparasitantes" data-ca-ph="Ex.: pastilles desparasitants" placeholder="Ej.: pastillas desparasitantes">
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="invCategoria" data-es="Categoría" data-ca="Categoria">Categoría</label>
+              <select class="f" id="invCategoria">
+                <option value="pienso" data-es="Pienso" data-ca="Pinso">Pienso</option>
+                <option value="medicina" data-es="Medicina" data-ca="Medicina">Medicina</option>
+                <option value="desparasitante" data-es="Desparasitante" data-ca="Desparasitant">Desparasitante</option>
+                <option value="higiene" data-es="Higiene" data-ca="Higiene">Higiene</option>
+                <option value="material" data-es="Material" data-ca="Material">Material</option>
+                <option value="otro" data-es="Otro" data-ca="Altre">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="invEstado" data-es="Estado" data-ca="Estat">Estado</label>
+              <select class="f" id="invEstado">
+                <option value="ok" data-es="Bien" data-ca="Bé">Bien</option>
+                <option value="bajo" data-es="Bajo" data-ca="Baix">Bajo</option>
+                <option value="acabado" data-es="Acabado" data-ca="Acabat">Acabado</option>
+                <option value="pedido" data-es="Pedido" data-ca="Demanat">Pedido</option>
+                <option value="recibido" data-es="Recibido" data-ca="Rebut">Recibido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="invCantidad" data-es="Cantidad (opcional)" data-ca="Quantitat (opcional)">Cantidad (opcional)</label>
+              <input class="f" id="invCantidad" type="text" maxlength="30" inputmode="decimal">
+            </div>
+            <div>
+              <label class="f" for="invUnidad" data-es="Unidad (opcional)" data-ca="Unitat (opcional)">Unidad (opcional)</label>
+              <input class="f" id="invUnidad" type="text" maxlength="30" data-es-ph="kg, pastillas, latas…" data-ca-ph="kg, pastilles, llaunes…" placeholder="kg, pastillas, latas…">
+            </div>
+          </div>
+          <label class="f" for="invColonia" data-es="Colonia (opcional)" data-ca="Colònia (opcional)">Colonia (opcional)</label>
+          <select class="f colonia-select" id="invColonia"><option value="">—</option></select>
+          <label class="f" for="invNotas" data-es="Notas (opcional)" data-ca="Notes (opcional)">Notas (opcional)</label>
+          <textarea class="f" id="invNotas" maxlength="500"></textarea>
+          <button type="submit" class="btn registro-btn" data-es="Registrar en inventario" data-ca="Registrar a l'inventari">Registrar en inventario</button>
+          <p class="registro-msg" id="invMsg" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="feed-list" id="listaInventario" style="margin-top:16px"></ul>
+      </div>
+      <div class="panel registro-panel">
+        <h3 data-es="Solicitar cita veterinaria" data-ca="Sol·licitar cita veterinària">Solicitar cita veterinaria</h3>
+        <form id="formCita" novalidate>
+          <label class="f" for="citMotivo" data-es="Motivo" data-ca="Motiu">Motivo</label>
+          <textarea class="f" id="citMotivo" required maxlength="500" data-es-ph="Qué le pasa, desde cuándo…" data-ca-ph="Què li passa, des de quan…" placeholder="Qué le pasa, desde cuándo…"></textarea>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="citUrgencia" data-es="Urgencia" data-ca="Urgència">Urgencia</label>
+              <select class="f" id="citUrgencia">
+                <option value="normal" data-es="Normal" data-ca="Normal">Normal</option>
+                <option value="alta" data-es="Alta" data-ca="Alta">Alta</option>
+                <option value="urgente" data-es="Urgente" data-ca="Urgent">Urgente</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="citColonia" data-es="Colonia (opcional)" data-ca="Colònia (opcional)">Colonia (opcional)</label>
+              <select class="f colonia-select" id="citColonia"><option value="">—</option></select>
+            </div>
+          </div>
+          <label class="f" for="citGato" data-es="Gato (nombre o id, opcional)" data-ca="Gat (nom o id, opcional)">Gato (nombre o id, opcional)</label>
+          <input class="f" id="citGato" type="text" maxlength="60">
+          <label class="f" for="citClinica" data-es="Clínica preferida (opcional)" data-ca="Clínica preferida (opcional)">Clínica preferida (opcional)</label>
+          <input class="f" id="citClinica" type="text" maxlength="120">
+          <label class="f" for="citNotas" data-es="Notas (opcional)" data-ca="Notes (opcional)">Notas (opcional)</label>
+          <textarea class="f" id="citNotas" maxlength="500"></textarea>
+          <button type="submit" class="btn registro-btn" data-es="Solicitar cita" data-ca="Sol·licitar cita">Solicitar cita</button>
+          <p class="registro-msg" id="citMsg" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="feed-list" id="listaCitas" style="margin-top:16px"></ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ALIMENTADORES -->
   <section class="block" id="equipo" aria-labelledby="teamTitle">
     <div class="sec-head">
@@ -1007,5 +1144,153 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
   loadColonies();
 })();
 </script>
+<script>
+(function(){
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbwBBg9fCkU2f1Xr5x23PJz7uazDWuqAaF1UnDbN2iuUGSVXttHj1wrgMsi0par2Tssv-Q/exec";
+  function $(s){ return document.querySelector(s); }
+  function lang(){ return document.documentElement.lang === "ca" ? "ca" : "es"; }
+  var T = {
+    sending:{es:"Enviando…",ca:"Enviant…"},
+    needEmail:{es:"Pon tu correo de alimentador invitado.",ca:"Posa el teu correu d'alimentador convidat."},
+    needCal:{es:"Faltan la fecha o la descripción.",ca:"Falten la data o la descripció."},
+    needArt:{es:"Falta el artículo.",ca:"Falta l'article."},
+    needMotivo:{es:"Falta el motivo de la cita.",ca:"Falta el motiu de la cita."},
+    calOk:{es:"Evento añadido al calendario de pienso.",ca:"Esdeveniment afegit al calendari de pinso."},
+    piaOk:{es:"Pienso marcado como acabado. Coordinación lo verá en inventario.",ca:"Pinso marcat com a acabat. Coordinació ho veurà a l'inventari."},
+    invOk:{es:"Registrado en inventario.",ca:"Registrat a l'inventari."},
+    citOk:{es:"Cita solicitada. Coordinación confirmará fecha y clínica.",ca:"Cita sol·licitada. Coordinació confirmarà data i clínica."},
+    loaded:{es:"Listas cargadas.",ca:"Llistes carregades."},
+    empty:{es:"Nada por aquí todavía.",ca:"Res per aquí encara."},
+    netErr:{es:"No se ha podido conectar con la hoja de datos. Inténtalo de nuevo en un momento.",ca:"No s'ha pogut connectar amb el full de dades. Torna-ho a provar d'aquí a un moment."}
+  };
+  function esc(v){ return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function msg(el, text, ok){ el.textContent = text; el.className = "registro-msg on " + (ok ? "ok" : "bad"); }
+  function post(payload){
+    return fetch(API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) })
+      .then(function(r){ return r.json(); });
+  }
+  function get(action, email){
+    return fetch(API + "?action=" + action + "&email=" + encodeURIComponent(email))
+      .then(function(r){ return r.json(); });
+  }
+  var gesEmail = $("#gesEmail");
+  // Sincroniza el correo con los formularios de colonia y gato.
+  var emails = [gesEmail, $("#colEmail"), $("#gatEmail")].filter(Boolean);
+  emails.forEach(function(input){
+    input.addEventListener("input", function(){
+      emails.forEach(function(other){ if(other !== input && other.value !== input.value) other.value = input.value; });
+    });
+  });
+  function email(){ return gesEmail.value.trim(); }
+  // Colonias para los desplegables opcionales.
+  fetch(API + "?action=colonias").then(function(r){ return r.json(); }).then(function(data){
+    var list = (data && data.colonias) || [];
+    document.querySelectorAll(".colonia-select").forEach(function(sel){
+      list.forEach(function(c){
+        var o = document.createElement("option");
+        o.value = c.id; o.textContent = c.nombre || c.id;
+        sel.appendChild(o);
+      });
+    });
+  }).catch(function(){});
+  function renderList(id, rows, fmt){
+    var ul = $(id); ul.innerHTML = "";
+    if(!rows.length){
+      var li = document.createElement("li");
+      li.innerHTML = "<span>" + esc(T.empty[lang()]) + "</span>";
+      ul.appendChild(li); return;
+    }
+    rows.forEach(function(row){
+      var li = document.createElement("li");
+      li.innerHTML = fmt(row);
+      ul.appendChild(li);
+    });
+  }
+  function loadLists(){
+    var em = email(), out = $("#gesMsg");
+    if(!em){ msg(out, T.needEmail[lang()], false); return Promise.resolve(); }
+    msg(out, T.sending[lang()], true);
+    return Promise.all([get("calendario", em), get("inventario", em), get("citas", em)])
+      .then(function(res){
+        var cal = (res[0] && res[0].calendario) || [];
+        var inv = (res[1] && res[1].inventario) || [];
+        var cit = (res[2] && res[2].citas) || [];
+        if(res.some(function(r){ return !r || !r.ok; })){
+          var bad = res.filter(function(r){ return r && !r.ok; })[0];
+          msg(out, (bad && bad.error) || T.netErr[lang()], false); return;
+        }
+        cal = cal.filter(function(e){ return String(e.estado).toLowerCase() !== "cancelado"; })
+                 .sort(function(a,b){ return String(a.fecha).localeCompare(String(b.fecha)); }).slice(0, 8);
+        renderList("#listaCalendario", cal, function(e){
+          return "<div class='grow'><b>" + esc(e.descripcion) + "</b><span>" + esc(String(e.fecha).slice(0,10)) +
+                 " · " + esc(e.tipo) + " · " + esc(e.estado) + "</span></div>";
+        });
+        inv = inv.filter(function(i){ return ["bajo","acabado","pedido"].indexOf(String(i.estado).toLowerCase()) !== -1; })
+                 .slice(-10).reverse();
+        renderList("#listaInventario", inv, function(i){
+          return "<div class='grow'><b>" + esc(i.articulo) + "</b><span>" + esc(i.categoria) + " · " + esc(i.estado) +
+                 (i.colonia_id ? " · " + esc(i.colonia_id) : "") + "</span></div>";
+        });
+        cit = cit.filter(function(c){ return ["solicitada","confirmada"].indexOf(String(c.estado).toLowerCase()) !== -1; })
+                 .slice(-10).reverse();
+        renderList("#listaCitas", cit, function(c){
+          return "<div class='grow'><b>" + esc(c.motivo) + "</b><span>" + esc(c.urgencia) + " · " + esc(c.estado) +
+                 (c.fecha_cita ? " · " + esc(String(c.fecha_cita).slice(0,10)) : "") +
+                 (c.clinica ? " · " + esc(c.clinica) : "") + "</span></div>";
+        });
+        msg(out, T.loaded[lang()], true);
+      })
+      .catch(function(){ msg(out, T.netErr[lang()], false); });
+  }
+  $("#gesCargar").addEventListener("click", loadLists);
+  function submit(formId, msgId, build, okText, clearIds){
+    $(formId).addEventListener("submit", function(e){
+      e.preventDefault();
+      var out = $(msgId), btn = e.target.querySelector("button[type=submit]");
+      if(!email()) return msg(out, T.needEmail[lang()], false);
+      var payload = build();
+      if(!payload) return;
+      payload.email = email();
+      btn.disabled = true; msg(out, T.sending[lang()], true);
+      post(payload).then(function(data){
+        if(data && data.ok){
+          msg(out, okText[lang()], true);
+          (clearIds || []).forEach(function(id){ $("#"+id).value = ""; });
+          loadLists();
+        } else {
+          msg(out, (data && data.error) || T.netErr[lang()], false);
+        }
+      }).catch(function(){ msg(out, T.netErr[lang()], false); })
+        .then(function(){ btn.disabled = false; });
+    });
+  }
+  submit("#formCalendario", "#calMsg", function(){
+    var fecha = $("#calFecha").value, desc = $("#calDesc").value.trim();
+    if(!fecha || !desc){ msg($("#calMsg"), T.needCal[lang()], false); return null; }
+    return { action:"registrar_evento_pienso", fecha:fecha, tipo:$("#calTipo").value,
+             descripcion:desc, responsable:$("#calResp").value.trim(), notas:$("#calNotas").value.trim() };
+  }, T.calOk, ["calDesc","calResp","calNotas"]);
+  submit("#formPiensoAcabado", "#piaMsg", function(){
+    return { action:"marcar_pienso_acabado", colonia_id:$("#piaColonia").value, notas:$("#piaNotas").value.trim() };
+  }, T.piaOk, ["piaNotas"]);
+  submit("#formInventario", "#invMsg", function(){
+    var art = $("#invArticulo").value.trim();
+    if(!art){ msg($("#invMsg"), T.needArt[lang()], false); return null; }
+    return { action:"registrar_inventario", articulo:art, categoria:$("#invCategoria").value,
+             estado:$("#invEstado").value, cantidad:$("#invCantidad").value.trim(),
+             unidad:$("#invUnidad").value.trim(), colonia_id:$("#invColonia").value,
+             notas:$("#invNotas").value.trim() };
+  }, T.invOk, ["invArticulo","invCantidad","invUnidad","invNotas"]);
+  submit("#formCita", "#citMsg", function(){
+    var motivo = $("#citMotivo").value.trim();
+    if(!motivo){ msg($("#citMsg"), T.needMotivo[lang()], false); return null; }
+    return { action:"solicitar_cita_veterinaria", motivo:motivo, urgencia:$("#citUrgencia").value,
+             colonia_id:$("#citColonia").value, gato_id:$("#citGato").value.trim(),
+             clinica:$("#citClinica").value.trim(), notas:$("#citNotas").value.trim() };
+  }, T.citOk, ["citMotivo","citGato","citClinica","citNotas"]);
+})();
+</script>
 </body>
+
 </html>
