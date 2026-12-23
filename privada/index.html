@@ -282,6 +282,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
 .cat-built img{width:132px;height:132px;object-fit:contain;display:none;margin:0}
 .cat-built img.on{display:block}
 .cat-built .built-empty{color:var(--muted);font-size:2.4rem;font-weight:800}
+.cat-alerts{display:grid;gap:7px;margin-top:9px;text-align:left}.cat-alerts:empty{display:none}.cat-alert{border:1.5px solid #d97706;background:#fff7e6;color:#7c3f00;border-radius:12px;padding:8px 10px;font-size:.86rem;line-height:1.35}.cat-alert.urgente{border-color:#c2410c;background:#fff1e6;color:#7c2d12}.cat-alert b{display:block}@media (prefers-color-scheme:dark){.cat-alert{background:#3a2a12;color:#ffd9a0}.cat-alert.urgente{background:#3d1e12;color:#ffb59a}}
 .cat-built .sex-badge{position:absolute;top:2px;right:4px;font-size:1.7rem;font-weight:900;color:var(--cyan);line-height:1}
 .cat-built .eye-dot{position:absolute;top:34px;width:13px;height:13px;border-radius:50%;border:2px solid rgba(0,0,0,.35);display:none;transform:translateX(-50%)}
 .cat-built .eye-dot.on{display:block}
@@ -503,7 +504,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
                   <button type="button" data-eyes="heterocromia" aria-pressed="false"><span class="eye-swatch" style="background:linear-gradient(90deg,#2f7fd0 50%,#e0a100 50%)"></span><span data-es="Uno de cada" data-ca="Un de cada">Uno de cada</span></button>
                   <button type="button" data-eyes="desconocido" aria-pressed="false">?</button>
                 </div>
-                <div class="cat-tags" id="gatBuiltTags"></div>
+                <div class="cat-tags" id="gatBuiltTags"></div><div class="cat-alerts" id="gatAlertas" aria-live="polite"></div>
               </figure>
             </div>
             <p class="registro-hint" id="gatPresetIA" data-es="Preset por IA: próximamente. De momento la foto queda lista para mirarla y elegir el icono parecido; aún no se analiza automáticamente." data-ca="Preset per IA: properament. De moment la foto queda llesta per mirar-la i triar la icona semblant; encara no s'analitza automàticament.">Preset por IA: próximamente. De momento la foto queda lista para mirarla y elegir el icono parecido; aún no se analiza automáticamente.</p>
@@ -726,6 +727,160 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
               </select>
             </div>
           </div>
+          <h4 data-es="Identificación individual (naturalistas)" data-ca="Identificació individual (naturalistes)">Identificación individual (naturalistas)</h4>
+          <p class="registro-hint" data-es="Cara, orejas, flancos por separado, cola y patas: rasgos estables para reconocerlo. El estado temporal va con fecha y no identifica." data-ca="Cara, orelles, flancs per separat, cua i potes: trets estables per reconèixer-lo. L'estat temporal va amb data i no identifica.">Cara, orejas, flancos por separado, cola y patas: rasgos estables para reconocerlo. El estado temporal va con fecha y no identifica.</p>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatVistaFoto" data-es="Vista de la foto" data-ca="Vista de la foto">Vista de la foto</label>
+              <select class="f" id="gatVistaFoto">
+                <option value="cara_frente" data-es="Cara de frente" data-ca="Cara de front">Cara de frente</option>
+                <option value="flanco_izquierdo" data-es="Flanco izquierdo" data-ca="Flanc esquerre">Flanco izquierdo</option>
+                <option value="flanco_derecho" data-es="Flanco derecho" data-ca="Flanc dret">Flanco derecho</option>
+                <option value="cuerpo_entero" data-es="Cuerpo entero" data-ca="Cos sencer">Cuerpo entero</option>
+                <option value="espalda" data-es="Espalda" data-ca="Esquena">Espalda</option>
+                <option value="detalle" data-es="Detalle (oreja/pata/cola)" data-ca="Detall (orella/pota/cua)">Detalle (oreja/pata/cola)</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatCaraMarcas" data-es="Cara: marcas" data-ca="Cara: marques">Cara: marcas</label>
+              <select class="f" id="gatCaraMarcas">
+                <option value="sin_marca" data-es="Sin marca visible" data-ca="Sense marca visible">Sin marca visible</option>
+                <option value="mancha_nariz" data-es="Mancha en la nariz" data-ca="Taca al nas">Mancha en la nariz</option>
+                <option value="mancha_barbilla" data-es="Mancha en la barbilla" data-ca="Taca a la barbeta">Mancha en la barbilla</option>
+                <option value="mitad_cara" data-es="Mitad de la cara distinta" data-ca="Meitat de la cara diferent">Mitad de la cara distinta</option>
+                <option value="mascara" data-es="Máscara" data-ca="Màscara">Máscara</option>
+                <option value="raya_frente" data-es="Raya en la frente" data-ca="Ratlla al front">Raya en la frente</option>
+                <option value="asimetrica" data-es="Cara asimétrica" data-ca="Cara asimètrica">Cara asimétrica</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatOrejasMuescas" data-es="Orejas: muescas/desgarros" data-ca="Orelles: osques/esquinçaments">Orejas: muescas/desgarros</label>
+              <select class="f" id="gatOrejasMuescas">
+                <option value="sin_muescas" data-es="Sin muescas" data-ca="Sense osques">Sin muescas</option>
+                <option value="muesca_izquierda" data-es="Muesca izquierda" data-ca="Osca esquerra">Muesca izquierda</option>
+                <option value="muesca_derecha" data-es="Muesca derecha" data-ca="Osca dreta">Muesca derecha</option>
+                <option value="ambas" data-es="Ambas orejas" data-ca="Ambdues orelles">Ambas orejas</option>
+                <option value="desgarro" data-es="Desgarro" data-ca="Esquinçament">Desgarro</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatOrejasAspecto" data-es="Orejas: color/pelo" data-ca="Orelles: color/pèl">Orejas: color/pelo</label>
+              <select class="f" id="gatOrejasAspecto">
+                <option value="claras_desnudas" data-es="Claras y con poco pelo / desnudas" data-ca="Clares i amb poc pèl / nues">Claras y con poco pelo / desnudas</option>
+                <option value="claras_con_pelo" data-es="Claras con pelo" data-ca="Clares amb pèl">Claras con pelo</option>
+                <option value="oscuras" data-es="Oscuras / con pigmento" data-ca="Fosques / amb pigment">Oscuras / con pigmento</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+              <label class="f" for="gatPecho" data-es="Pecho" data-ca="Pit">Pecho</label>
+              <select class="f" id="gatPecho">
+                <option value="sin_blanco" data-es="Sin blanco" data-ca="Sense blanc">Sin blanco</option>
+                <option value="medallon" data-es="Medallón blanco" data-ca="Medalló blanc">Medallón blanco</option>
+                <option value="pecho_blanco" data-es="Pecho blanco" data-ca="Pit blanc">Pecho blanco</option>
+                <option value="pecho_mancha" data-es="Mancha en el pecho" data-ca="Taca al pit">Mancha en el pecho</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatFlancoIzq" data-es="Flanco izquierdo" data-ca="Flanc esquerre">Flanco izquierdo</label>
+              <select class="f" id="gatFlancoIzq">
+                <option value="sin_marca" data-es="Sin marca visible" data-ca="Sense marca visible">Sin marca visible</option>
+                <option value="mancha" data-es="Mancha distintiva" data-ca="Taca distintiva">Mancha distintiva</option>
+                <option value="rayas_distintivas" data-es="Rayas distintivas" data-ca="Ratlles distintives">Rayas distintivas</option>
+                <option value="zona_blanca" data-es="Zona blanca" data-ca="Zona blanca">Zona blanca</option>
+                <option value="cicatriz" data-es="Cicatriz" data-ca="Cicatriu">Cicatriz</option>
+                <option value="no_visto" data-es="No visto" data-ca="No vist">No visto</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatFlancoDer" data-es="Flanco derecho" data-ca="Flanc dret">Flanco derecho</label>
+              <select class="f" id="gatFlancoDer">
+                <option value="sin_marca" data-es="Sin marca visible" data-ca="Sense marca visible">Sin marca visible</option>
+                <option value="mancha" data-es="Mancha distintiva" data-ca="Taca distintiva">Mancha distintiva</option>
+                <option value="rayas_distintivas" data-es="Rayas distintivas" data-ca="Ratlles distintives">Rayas distintivas</option>
+                <option value="zona_blanca" data-es="Zona blanca" data-ca="Zona blanca">Zona blanca</option>
+                <option value="cicatriz" data-es="Cicatriz" data-ca="Cicatriu">Cicatriz</option>
+                <option value="no_visto" data-es="No visto" data-ca="No vist">No visto</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatCola" data-es="Cola" data-ca="Cua">Cola</label>
+              <select class="f" id="gatCola">
+                <option value="normal" data-es="Normal" data-ca="Normal">Normal</option>
+                <option value="punta_blanca" data-es="Punta blanca" data-ca="Punta blanca">Punta blanca</option>
+                <option value="anillos" data-es="Anillos" data-ca="Anells">Anillos</option>
+                <option value="corta" data-es="Corta" data-ca="Curta">Corta</option>
+                <option value="doblada" data-es="Doblada" data-ca="Doblada">Doblada</option>
+                <option value="sin_cola" data-es="Sin cola / muy corta" data-ca="Sense cua / molt curta">Sin cola / muy corta</option>
+                <option value="mancha" data-es="Mancha en la cola" data-ca="Taca a la cua">Mancha en la cola</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatPatas" data-es="Patas / calcetines" data-ca="Potes / mitjons">Patas / calcetines</label>
+              <select class="f" id="gatPatas">
+                <option value="sin_calcetines" data-es="Sin calcetines" data-ca="Sense mitjons">Sin calcetines</option>
+                <option value="calcetines_iguales" data-es="Calcetines iguales" data-ca="Mitjons iguals">Calcetines iguales</option>
+                <option value="calcetines_desiguales" data-es="Calcetines desiguales" data-ca="Mitjons desiguals">Calcetines desiguales</option>
+                <option value="una_pata_blanca" data-es="Una pata blanca" data-ca="Una pota blanca">Una pata blanca</option>
+                <option value="patas_oscuras" data-es="Patas oscuras" data-ca="Potes fosques">Patas oscuras</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatCicatrices" data-es="Cicatrices / marcas permanentes" data-ca="Cicatrius / marques permanents">Cicatrices / marcas permanentes</label>
+              <select class="f" id="gatCicatrices">
+                <option value="ninguna_visible" data-es="Ninguna visible" data-ca="Cap de visible">Ninguna visible</option>
+                <option value="cicatriz_cara" data-es="Cicatriz en la cara" data-ca="Cicatriu a la cara">Cicatriz en la cara</option>
+                <option value="cicatriz_cuerpo" data-es="Cicatriz en el cuerpo" data-ca="Cicatriu al cos">Cicatriz en el cuerpo</option>
+                <option value="calva" data-es="Calva permanente" data-ca="Calba permanent">Calva permanente</option>
+                <option value="ojo_danado" data-es="Ojo dañado" data-ca="Ull danyat">Ojo dañado</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatConfianzaId" data-es="Confianza de identificación" data-ca="Confiança d'identificació">Confianza de identificación</label>
+              <select class="f" id="gatConfianzaId">
+                <option value="confirmado" data-es="Confirmado" data-ca="Confirmat">Confirmado</option>
+                <option value="probable" data-es="Probable" data-ca="Probable">Probable</option>
+                <option value="posible" data-es="Posible" data-ca="Possible">Posible</option>
+                <option value="sin_identificar" data-es="Sin identificar" data-ca="Sense identificar">Sin identificar</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatEstadoTemporal" data-es="Estado temporal (hoy)" data-ca="Estat temporal (avui)">Estado temporal (hoy)</label>
+              <select class="f" id="gatEstadoTemporal">
+                <option value="sin_novedad" data-es="Sin novedad" data-ca="Sense novetat">Sin novedad</option>
+                <option value="delgado" data-es="Delgado" data-ca="Prim">Delgado</option>
+                <option value="herido" data-es="Herido" data-ca="Ferit">Herido</option>
+                <option value="cojera" data-es="Cojera" data-ca="Coixesa">Cojera</option>
+                <option value="secrecion_ojos" data-es="Secreción en ojos" data-ca="Secreció als ulls">Secreción en ojos</option>
+                <option value="posible_embarazo" data-es="Posible embarazo" data-ca="Possible embaràs">Posible embarazo</option>
+                <option value="con_crias" data-es="Con crías" data-ca="Amb cries">Con crías</option>
+                <option value="sucio_mojado" data-es="Sucio / mojado" data-ca="Brut / mullat">Sucio / mojado</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <label class="f" for="gatRasgosEstables" data-es="Rasgos estables por zona/lado (opcional)" data-ca="Trets estables per zona/costat (opcional)">Rasgos estables por zona/lado (opcional)</label>
+          <input class="f" id="gatRasgosEstables" type="text" maxlength="400" data-es-ph="Ej.: calcetín trasero izq. más alto; mancha hombro der." data-ca-ph="Ex.: mitjó posterior esq. més alt; taca espatlla dreta" placeholder="Ej.: calcetín trasero izq. más alto; mancha hombro der.">
+          <label class="f" for="gatFechaTemporal" data-es="Fecha del estado temporal" data-ca="Data de l'estat temporal">Fecha del estado temporal</label>
+          <input class="f" id="gatFechaTemporal" type="date">
           <label class="f" for="gatRasgos" data-es="Rasgos distintivos (opcional)" data-ca="Trets distintius (opcional)">Rasgos distintivos (opcional)</label>
           <input class="f" id="gatRasgos" type="text" maxlength="300" data-es-ph="Ej.: mancha en la pata izquierda, cola corta" data-ca-ph="Ex.: taca a la pota esquerra, cua curta" placeholder="Ej.: mancha en la pata izquierda, cola corta">
           <p class="registro-hint" id="gatEtiqueta" aria-live="polite"></p>
@@ -1048,6 +1203,22 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
   });
   function optText(id){ var el=$("#"+id); if(!el || el.value==="desconocido" || el.value==="no_aplica") return ""; var o=el.options[el.selectedIndex]; return o ? (o.getAttribute(lang()==="ca"?"data-ca":"data-es")||o.textContent) : ""; }
   function updateCatLabel(){ var parts=["gatColorBase","gatPatron","gatTipoAtigrado","gatBlanco","gatPelo","gatTamano","gatEdad"].map(optText).filter(Boolean); var r=$("#gatRasgos").value.trim(); if(r) parts.push(r); $("#gatEtiqueta").textContent = parts.length ? ((lang()==="ca"?"Etiqueta: ":"Etiqueta: ")+parts.join(", ")) : ""; updateCatPreview(); }
+  function catAlerts(){
+    var v=function(id){return $("#"+id).value;}, a=[], blanco=v("gatColorBase")==="blanco"||["todo_blanco","casi_todo_blanco"].indexOf(v("gatBlanco"))!==-1;
+    if(blanco&&v("gatOjos")==="azules")a.push(["posible_sordera","aviso","⚠ Blanco con ojos azules: puede tener sordera. No es un diagnóstico; avisa a coordinación y tenlo en cuenta al acercarte.","⚠ Blanc amb ulls blaus: pot tenir sordesa. No és un diagnòstic; avisa coordinació i tingues-ho en compte en acostar-t'hi."]);
+    if(blanco&&v("gatOjos")==="heterocromia")a.push(["posible_sordera_heterocromia","aviso","⚠ Blanco con un ojo azul: posible sordera en ese lado. No es un diagnóstico; avisa a coordinación.","⚠ Blanc amb un ull blau: possible sordesa d'aquell costat. No és un diagnòstic; avisa coordinació."]);
+    if(v("gatOrejasAspecto")==="claras_desnudas")a.push(["riesgo_solar_orejas","aviso","⚠ Orejas claras y con poco pelo: mayor riesgo de daño solar y tumores en las orejas. Vigila costras o heridas y avisa a coordinación/veterinario.","⚠ Orelles clares i amb poc pèl: més risc de dany solar i tumors a les orelles. Vigila crostes o ferides i avisa coordinació/veterinari."]);
+    else if(blanco&&v("gatOrejasAspecto")==="claras_con_pelo")a.push(["vigilar_orejas_claras","aviso","⚠ Gato blanco de orejas claras: vigila las orejas por daño solar, costras o heridas.","⚠ Gat blanc d'orelles clares: vigila les orelles per dany solar, crostes o ferides."]);
+    if(v("gatSaludVisible")==="orejas_costras_lesiones")a.push(["lesiones_orejas","urgente","⚠ Costras o lesiones en orejas: avisa hoy a coordinación para valoración veterinaria. No diagnostiques ni apliques productos sin indicación.","⚠ Crosta o lesions a les orelles: avisa avui coordinació per a valoració veterinària. No diagnostiquis ni apliquis productes sense indicació."]);
+    if(v("gatSaludVisible")==="herida_visible"||v("gatEstadoTemporal")==="herido")a.push(["herida","urgente","⚠ Herida visible: avisa hoy a coordinación/veterinario y haz foto si puedes sin acercarte de más.","⚠ Ferida visible: avisa avui coordinació/veterinari i fes foto si pots sense acostar-t'hi de més."]);
+    if(v("gatSaludVisible")==="cojera"||v("gatEstadoTemporal")==="cojera")a.push(["cojera","urgente","⚠ Cojera: avisa a coordinación para valorar cita veterinaria.","⚠ Coixesa: avisa coordinació per valorar cita veterinària."]);
+    if(v("gatSaludVisible")==="posible_embarazo"||v("gatEstadoTemporal")==="posible_embarazo")a.push(["posible_embarazo","aviso","⚠ Posible embarazo: avisa a coordinación para planificar CES/acogida; no la captures por tu cuenta.","⚠ Possible embaràs: avisa coordinació per planificar CES/acollida; no la capturis pel teu compte."]);
+    if(v("gatSaludVisible")==="con_crias"||v("gatEstadoTemporal")==="con_crias")a.push(["con_crias","aviso","⚠ Vista con crías: avisa a coordinación y no separes a la madre de las crías.","⚠ Vista amb cries: avisa coordinació i no separis la mare de les cries."]);
+    if(v("gatEdad")==="recien_nacido")a.push(["recien_nacido","urgente","⚠ Recién nacido: avisa enseguida a coordinación. Si está con su madre, no lo toques ni lo muevas salvo peligro inmediato.","⚠ Acabat de néixer: avisa de seguida coordinació. Si és amb la mare, no el toquis ni el moguis tret de perill immediat."]);
+    if(v("gatSaludVisible")==="no_come_apatico")a.push(["no_come_apatico","urgente","⚠ No come o está apático: avisa hoy a coordinación/veterinario.","⚠ No menja o està apàtic: avisa avui coordinació/veterinari."]);
+    return a;
+  }
+  function renderCatAlerts(){ var box=$("#gatAlertas"); if(!box)return; box.innerHTML=""; catAlerts().forEach(function(al){ var d=document.createElement("div"); d.className="cat-alert"+(al[1]==="urgente"?" urgente":""); d.textContent=lang()==="ca"?al[3]:al[2]; box.appendChild(d); }); }
   function updateCatPreview(){
     var sel=document.querySelector(".cat-icon.selected"), img=$("#gatBuiltIcon"), empty=$("#gatBuiltEmpty");
     if(sel){ var src=sel.querySelector("img"); img.src=src?src.src:""; img.alt=sel.title||""; img.classList.add("on"); empty.style.display="none"; }
@@ -1060,13 +1231,17 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
     document.querySelectorAll("[data-eyes]").forEach(function(b){ var on=b.dataset.eyes===ojos; b.classList.toggle("selected",on); b.setAttribute("aria-pressed",on?"true":"false"); });
     var tags=[];
     var nombre=$("#gatNombre").value.trim(); if(nombre) tags.push(nombre);
-    ["gatEdad","gatTamano","gatPelo","gatOrejaMarcada","gatOrejaLado","gatCes","gatSociabilidad","gatSaludVisible"].forEach(function(id){ var t=optText(id); if(t) tags.push(t); });
+    ["gatEdad","gatTamano","gatPelo","gatOrejaMarcada","gatOrejaLado","gatCes","gatSociabilidad","gatSaludVisible","gatVistaFoto","gatCaraMarcas","gatOrejasMuescas","gatOrejasAspecto","gatColorBase","gatBlanco","gatPecho","gatFlancoIzq","gatFlancoDer","gatCola","gatPatas","gatCicatrices","gatConfianzaId","gatEstadoTemporal"].forEach(function(id){ var t=optText(id); if(t) tags.push(t); });
+    var zonas=[["gatVistaFoto","Foto","Foto"],["gatCaraMarcas","Cara","Cara"],["gatOrejasMuescas","Orejas","Orelles"],["gatPecho","Pecho","Pit"],["gatFlancoIzq","Flanco izq.","Flanc esq."],["gatFlancoDer","Flanco der.","Flanc dret"],["gatCola","Cola","Cua"],["gatPatas","Patas","Potes"],["gatCicatrices","Cicatrices","Cicatrius"],["gatConfianzaId","ID","ID"],["gatEstadoTemporal","Hoy","Avui"]];
+    zonas.forEach(function(z){ var t=optText(z[0]); if(t) tags.push((lang()==="ca"?z[2]:z[1])+": "+t); });
+    var ft=$("#gatFechaTemporal").value; if(ft && $("#gatEstadoTemporal").value!=="desconocido") tags.push(ft);
+    var re=$("#gatRasgosEstables").value.trim(); if(re) tags.push(re);
     var rasgos=$("#gatRasgos").value.trim(); if(rasgos) tags.push(rasgos);
-    $("#gatBuiltTags").innerHTML=tags.map(function(t){ var s=document.createElement("span"); s.textContent=t; return s.outerHTML; }).join("");
+    $("#gatBuiltTags").innerHTML=tags.map(function(t){ var s=document.createElement("span"); s.textContent=t; return s.outerHTML; }).join(""); renderCatAlerts();
   }
   document.querySelectorAll("[data-sex]").forEach(function(b){ b.addEventListener("click",function(){ $("#gatSexo").value=b.dataset.sex; updateCatPreview(); }); });
   document.querySelectorAll("[data-eyes]").forEach(function(b){ b.addEventListener("click",function(){ $("#gatOjos").value=b.dataset.eyes; updateCatPreview(); }); });
-  ["gatNombre","gatSexo","gatOjos","gatEdad","gatTamano","gatPelo","gatOrejaMarcada","gatOrejaLado","gatCes","gatSociabilidad","gatSaludVisible","gatRasgos"].forEach(function(id){ $("#"+id).addEventListener("change",updateCatPreview); $("#"+id).addEventListener("input",updateCatPreview); });
+  ["gatNombre","gatSexo","gatOjos","gatEdad","gatTamano","gatPelo","gatOrejaMarcada","gatOrejaLado","gatCes","gatSociabilidad","gatSaludVisible","gatRasgos","gatVistaFoto","gatCaraMarcas","gatOrejasMuescas","gatPecho","gatFlancoIzq","gatFlancoDer","gatCola","gatPatas","gatCicatrices","gatConfianzaId","gatEstadoTemporal","gatRasgosEstables","gatFechaTemporal"].forEach(function(id){ $("#"+id).addEventListener("change",updateCatPreview); $("#"+id).addEventListener("input",updateCatPreview); });
   new MutationObserver(updateCatPreview).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
   var fotoArchivo=$("#gatFotoArchivo"), fotoPreview=$("#gatFotoPreview");
@@ -1105,6 +1280,15 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
       oreja_marcada:$("#gatOrejaMarcada").value, oreja_lado:$("#gatOrejaLado").value,
       estado_ces:$("#gatCes").value, ojos:$("#gatOjos").value,
       sociabilidad:$("#gatSociabilidad").value, salud_visible:$("#gatSaludVisible").value,
+      vista_foto:$("#gatVistaFoto").value, cara_marcas:$("#gatCaraMarcas").value,
+      orejas_muescas:$("#gatOrejasMuescas").value, orejas_aspecto:$("#gatOrejasAspecto").value, alertas_automaticas:catAlerts().map(function(a){return a[0];}).join(","), pecho:$("#gatPecho").value,
+      flanco_izquierdo:$("#gatFlancoIzq").value, flanco_derecho:$("#gatFlancoDer").value,
+      cola:$("#gatCola").value, patas_calcetines:$("#gatPatas").value,
+      cicatrices_muescas:$("#gatCicatrices").value,
+      confianza_identificacion:$("#gatConfianzaId").value,
+      rasgos_estables:$("#gatRasgosEstables").value.trim(),
+      estado_temporal:$("#gatEstadoTemporal").value,
+      fecha_estado_temporal:$("#gatFechaTemporal").value,
       rasgos_distintivos:$("#gatRasgos").value.trim(),
       ultima_vez_visto:$("#gatVisto").value,
       foto_url:$("#gatFoto").value.trim(),
@@ -1113,7 +1297,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
       .then(function(data){
         if(data && data.ok){
           msg(out, T.catOk[lang()], true);
-          ["gatNombre","gatVisto","gatFoto","gatNotas","gatRasgos"].forEach(function(id){ $("#"+id).value = ""; });
+          ["gatNombre","gatVisto","gatFoto","gatNotas","gatRasgos","gatRasgosEstables","gatFechaTemporal"].forEach(function(id){ $("#"+id).value = ""; });
           ["gatPatron","gatTipoAtigrado","gatColorBase","gatBlanco","gatPelo","gatTamano","gatSexo","gatSexoConfianza","gatEdad","gatOrejaMarcada","gatOrejaLado","gatCes","gatOjos","gatSociabilidad","gatSaludVisible"].forEach(function(id){ $("#"+id).value = "desconocido"; }); updateCatLabel();
         } else {
           msg(out, (data && data.error) || T.netErr[lang()], false);
