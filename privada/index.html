@@ -273,6 +273,27 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
 .cat-photo{border:1.5px dashed var(--line);border-radius:16px;padding:14px;margin:14px 0;background:var(--card)}
 .cat-photo img{max-width:100%;max-height:220px;border-radius:12px;display:none;margin-top:10px}
 .cat-photo img.on{display:block}
+.cat-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:stretch}
+.cat-compare figure{margin:0;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:transparent;text-align:center;min-width:0}
+.cat-compare figcaption{font-weight:800;font-size:.85rem;margin-bottom:8px}
+.cat-compare .photo-slot{min-height:150px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem}
+.cat-photo .photo-slot img{max-height:190px;margin:0}
+.cat-built{position:relative;min-height:150px;display:flex;align-items:center;justify-content:center}
+.cat-built img{width:132px;height:132px;object-fit:contain;display:none;margin:0}
+.cat-built img.on{display:block}
+.cat-built .built-empty{color:var(--muted);font-size:2.4rem;font-weight:800}
+.cat-built .sex-badge{position:absolute;top:2px;right:4px;font-size:1.7rem;font-weight:900;color:var(--cyan);line-height:1}
+.cat-built .eye-dot{position:absolute;top:34px;width:13px;height:13px;border-radius:50%;border:2px solid rgba(0,0,0,.35);display:none;transform:translateX(-50%)}
+.cat-built .eye-dot.on{display:block}
+.cat-built .eye-l{left:calc(50% - 17px)} .cat-built .eye-r{left:calc(50% + 17px)}
+.cat-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.cat-tags span{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:.72rem;font-weight:700;background:var(--cyan-soft,#eaf7fd);color:var(--ink)}
+.cat-quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.cat-quick button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit;font-weight:800;cursor:pointer;min-height:36px}
+.cat-quick button.selected{border-color:var(--cyan);background:var(--cyan-soft,#eaf7fd)}
+.cat-quick .eye-swatch{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:1px solid rgba(0,0,0,.3)}
+@media (max-width:520px){.cat-compare{gap:8px}.cat-built img{width:108px;height:108px}.cat-built .eye-dot{top:28px}.cat-built .eye-l{left:calc(50% - 14px)}.cat-built .eye-r{left:calc(50% + 14px)}}
+
 .registro-btn{margin-top:16px;width:100%}
 .registro-btn[disabled]{opacity:.6;cursor:wait}
 .registro-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:.93rem;line-height:1.45}
@@ -457,7 +478,34 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
           <div class="cat-photo">
             <label class="f" for="gatFotoArchivo" data-es="Foto del gato (opcional)" data-ca="Foto del gat (opcional)">Foto del gato (opcional)</label>
             <input class="f" id="gatFotoArchivo" type="file" accept="image/*" capture="environment">
-            <img id="gatFotoPreview" alt="">
+            <div class="cat-compare">
+              <figure>
+                <figcaption data-es="Foto real" data-ca="Foto real">Foto real</figcaption>
+                <div class="photo-slot"><span id="gatFotoEmpty" data-es="Sin foto todavía" data-ca="Sense foto encara">Sin foto todavía</span><img id="gatFotoPreview" alt=""></div>
+              </figure>
+              <figure>
+                <figcaption data-es="Gato que vas construyendo" data-ca="Gat que vas construint">Gato que vas construyendo</figcaption>
+                <div class="cat-built" aria-live="polite">
+                  <span class="built-empty" id="gatBuiltEmpty">?</span>
+                  <img id="gatBuiltIcon" alt="">
+                  <span class="eye-dot eye-l" id="gatEyeL"></span><span class="eye-dot eye-r" id="gatEyeR"></span>
+                  <span class="sex-badge" id="gatSexBadge" aria-hidden="true">?</span>
+                </div>
+                <div class="cat-quick" role="group" aria-label="Sexo / Sexe">
+                  <button type="button" data-sex="hembra" aria-pressed="false" title="Hembra / Femella">♀</button>
+                  <button type="button" data-sex="macho" aria-pressed="false" title="Macho / Mascle">♂</button>
+                  <button type="button" data-sex="desconocido" aria-pressed="false" title="Desconocido / Desconegut">?</button>
+                </div>
+                <div class="cat-quick" role="group" aria-label="Ojos / Ulls">
+                  <button type="button" data-eyes="verdes" aria-pressed="false"><span class="eye-swatch" style="background:#2e9e5b"></span><span data-es="Verdes" data-ca="Verds">Verdes</span></button>
+                  <button type="button" data-eyes="amarillos_ambar" aria-pressed="false"><span class="eye-swatch" style="background:#e0a100"></span><span data-es="Ámbar" data-ca="Ambre">Ámbar</span></button>
+                  <button type="button" data-eyes="azules" aria-pressed="false"><span class="eye-swatch" style="background:#2f7fd0"></span><span data-es="Azules" data-ca="Blaus">Azules</span></button>
+                  <button type="button" data-eyes="heterocromia" aria-pressed="false"><span class="eye-swatch" style="background:linear-gradient(90deg,#2f7fd0 50%,#e0a100 50%)"></span><span data-es="Uno de cada" data-ca="Un de cada">Uno de cada</span></button>
+                  <button type="button" data-eyes="desconocido" aria-pressed="false">?</button>
+                </div>
+                <div class="cat-tags" id="gatBuiltTags"></div>
+              </figure>
+            </div>
             <p class="registro-hint" id="gatPresetIA" data-es="Preset por IA: próximamente. De momento la foto queda lista para mirarla y elegir el icono parecido; aún no se analiza automáticamente." data-ca="Preset per IA: properament. De moment la foto queda llesta per mirar-la i triar la icona semblant; encara no s'analitza automàticament.">Preset por IA: próximamente. De momento la foto queda lista para mirarla y elegir el icono parecido; aún no se analiza automáticamente.</p>
           </div>
           <fieldset class="cat-icons-wrap">
@@ -999,10 +1047,30 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
       .then(function(){ btn.disabled = false; });
   });
   function optText(id){ var el=$("#"+id); if(!el || el.value==="desconocido" || el.value==="no_aplica") return ""; var o=el.options[el.selectedIndex]; return o ? (o.getAttribute(lang()==="ca"?"data-ca":"data-es")||o.textContent) : ""; }
-  function updateCatLabel(){ var parts=["gatColorBase","gatPatron","gatTipoAtigrado","gatBlanco","gatPelo","gatTamano","gatEdad"].map(optText).filter(Boolean); var r=$("#gatRasgos").value.trim(); if(r) parts.push(r); $("#gatEtiqueta").textContent = parts.length ? ((lang()==="ca"?"Etiqueta: ":"Etiqueta: ")+parts.join(", ")) : ""; }
+  function updateCatLabel(){ var parts=["gatColorBase","gatPatron","gatTipoAtigrado","gatBlanco","gatPelo","gatTamano","gatEdad"].map(optText).filter(Boolean); var r=$("#gatRasgos").value.trim(); if(r) parts.push(r); $("#gatEtiqueta").textContent = parts.length ? ((lang()==="ca"?"Etiqueta: ":"Etiqueta: ")+parts.join(", ")) : ""; updateCatPreview(); }
+  function updateCatPreview(){
+    var sel=document.querySelector(".cat-icon.selected"), img=$("#gatBuiltIcon"), empty=$("#gatBuiltEmpty");
+    if(sel){ var src=sel.querySelector("img"); img.src=src?src.src:""; img.alt=sel.title||""; img.classList.add("on"); empty.style.display="none"; }
+    else { img.removeAttribute("src"); img.classList.remove("on"); empty.style.display=""; }
+    var sexo=$("#gatSexo").value;
+    $("#gatSexBadge").textContent = sexo==="hembra" ? "♀" : (sexo==="macho" ? "♂" : "?");
+    document.querySelectorAll("[data-sex]").forEach(function(b){ var on=b.dataset.sex===sexo; b.classList.toggle("selected",on); b.setAttribute("aria-pressed",on?"true":"false"); });
+    var ojos=$("#gatOjos").value, colores={verdes:["#2e9e5b","#2e9e5b"],amarillos_ambar:["#e0a100","#e0a100"],azules:["#2f7fd0","#2f7fd0"],heterocromia:["#2f7fd0","#e0a100"]};
+    [["#gatEyeL",0],["#gatEyeR",1]].forEach(function(pair){ var d=$(pair[0]); if(sel&&colores[ojos]){d.style.background=colores[ojos][pair[1]];d.classList.add("on");}else{d.classList.remove("on");} });
+    document.querySelectorAll("[data-eyes]").forEach(function(b){ var on=b.dataset.eyes===ojos; b.classList.toggle("selected",on); b.setAttribute("aria-pressed",on?"true":"false"); });
+    var tags=[];
+    var nombre=$("#gatNombre").value.trim(); if(nombre) tags.push(nombre);
+    ["gatEdad","gatTamano","gatPelo","gatOrejaMarcada","gatOrejaLado","gatCes","gatSociabilidad","gatSaludVisible"].forEach(function(id){ var t=optText(id); if(t) tags.push(t); });
+    var rasgos=$("#gatRasgos").value.trim(); if(rasgos) tags.push(rasgos);
+    $("#gatBuiltTags").innerHTML=tags.map(function(t){ var s=document.createElement("span"); s.textContent=t; return s.outerHTML; }).join("");
+  }
+  document.querySelectorAll("[data-sex]").forEach(function(b){ b.addEventListener("click",function(){ $("#gatSexo").value=b.dataset.sex; updateCatPreview(); }); });
+  document.querySelectorAll("[data-eyes]").forEach(function(b){ b.addEventListener("click",function(){ $("#gatOjos").value=b.dataset.eyes; updateCatPreview(); }); });
+  ["gatNombre","gatSexo","gatOjos","gatEdad","gatTamano","gatPelo","gatOrejaMarcada","gatOrejaLado","gatCes","gatSociabilidad","gatSaludVisible","gatRasgos"].forEach(function(id){ $("#"+id).addEventListener("change",updateCatPreview); $("#"+id).addEventListener("input",updateCatPreview); });
+  new MutationObserver(updateCatPreview).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
   var fotoArchivo=$("#gatFotoArchivo"), fotoPreview=$("#gatFotoPreview");
-  if(fotoArchivo){ fotoArchivo.addEventListener("change",function(){ var f=fotoArchivo.files&&fotoArchivo.files[0]; if(!f){fotoPreview.classList.remove("on");fotoPreview.removeAttribute("src");return;} var r=new FileReader(); r.onload=function(){fotoPreview.src=r.result;fotoPreview.classList.add("on");}; r.readAsDataURL(f); }); }
+  if(fotoArchivo){ fotoArchivo.addEventListener("change",function(){ var f=fotoArchivo.files&&fotoArchivo.files[0]; if(!f){fotoPreview.classList.remove("on");fotoPreview.removeAttribute("src");$("#gatFotoEmpty").style.display="";return;} var r=new FileReader(); r.onload=function(){fotoPreview.src=r.result;fotoPreview.classList.add("on");$("#gatFotoEmpty").style.display="none";}; r.readAsDataURL(f); }); }
   function syncCatIcons(){
     var vals={patron:$("#gatPatron").value,color:$("#gatColorBase").value,blanco:$("#gatBlanco").value,tipo:$("#gatTipoAtigrado").value};
     document.querySelectorAll(".cat-icon").forEach(function(b){
@@ -1014,10 +1082,10 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
     b.addEventListener("click",function(){
       $("#gatPatron").value=b.dataset.patron; $("#gatColorBase").value=b.dataset.color;
       $("#gatBlanco").value=b.dataset.blanco; $("#gatTipoAtigrado").value=b.dataset.tipo;
-      syncCatIcons(); updateCatLabel();
+      syncCatIcons(); updateCatLabel(); updateCatPreview();
     });
   });
-  ["gatPatron","gatColorBase","gatBlanco","gatTipoAtigrado"].forEach(function(id){ $("#"+id).addEventListener("change",syncCatIcons); });
+  ["gatPatron","gatColorBase","gatBlanco","gatTipoAtigrado"].forEach(function(id){ $("#"+id).addEventListener("change",function(){syncCatIcons();updateCatPreview();}); }); updateCatPreview();
   ["gatPatron","gatTipoAtigrado","gatColorBase","gatBlanco","gatPelo","gatTamano","gatEdad","gatRasgos"].forEach(function(id){ $("#"+id).addEventListener("change",updateCatLabel); $("#"+id).addEventListener("input",updateCatLabel); });
   $("#formGato").addEventListener("submit", function(e){
     e.preventDefault();
