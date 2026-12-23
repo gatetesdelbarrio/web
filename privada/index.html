@@ -264,12 +264,15 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
 
 .cat-icons-wrap{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:var(--card)}
 .cat-icons-wrap legend{font-weight:800;padding:0 6px}
-.cat-icons{display:flex;flex-wrap:nowrap;gap:8px;margin-top:10px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.cat-icon{flex:0 0 62px;scroll-snap-align:start;border:2px solid var(--line);background:transparent;border-radius:14px;padding:5px 3px;cursor:pointer;font:inherit;font-size:.68rem;font-weight:700;line-height:1.15;color:var(--ink)}
-.cat-icon img{width:48px;height:48px;object-fit:contain;display:block;margin:0 auto 3px;background:transparent}
+.cat-icons{display:flex;flex-wrap:nowrap;gap:6px;margin-top:10px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.cat-icon{flex:0 0 calc((100% - 30px)/6);min-width:0;scroll-snap-align:start;border:2px solid var(--line);background:transparent;border-radius:14px;padding:5px 3px;cursor:pointer;font:inherit;font-size:.6rem;font-weight:700;line-height:1.15;color:var(--ink)}
+.cat-icon img{width:36px;height:36px;object-fit:contain;display:block;margin:0 auto 3px;background:transparent}
 .cat-icon:hover{border-color:var(--cyan)}
 .cat-icon.selected{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,163,216,.25);background:var(--cyan-soft,#eaf7fd)}
 .cat-icon:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.cat-photo{border:1.5px dashed var(--line);border-radius:16px;padding:14px;margin:14px 0;background:var(--card)}
+.cat-photo img{max-width:100%;max-height:220px;border-radius:12px;display:none;margin-top:10px}
+.cat-photo img.on{display:block}
 .registro-btn{margin-top:16px;width:100%}
 .registro-btn[disabled]{opacity:.6;cursor:wait}
 .registro-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:.93rem;line-height:1.45}
@@ -451,6 +454,12 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
           </select>
           <label class="f" for="gatNombre" data-es="Nombre (opcional)" data-ca="Nom (opcional)">Nombre (opcional)</label>
           <input class="f" id="gatNombre" type="text" maxlength="120" data-es-ph="Si no tiene, déjalo vacío: desconocido" data-ca-ph="Si no en té, deixa-ho buit: desconegut" placeholder="Si no tiene, déjalo vacío: desconocido">
+          <div class="cat-photo">
+            <label class="f" for="gatFotoArchivo" data-es="Foto del gato (opcional)" data-ca="Foto del gat (opcional)">Foto del gato (opcional)</label>
+            <input class="f" id="gatFotoArchivo" type="file" accept="image/*" capture="environment">
+            <img id="gatFotoPreview" alt="">
+            <p class="registro-hint" id="gatPresetIA" data-es="Preset por IA: próximamente. De momento la foto queda lista para mirarla y elegir el icono parecido; aún no se analiza automáticamente." data-ca="Preset per IA: properament. De moment la foto queda llesta per mirar-la i triar la icona semblant; encara no s'analitza automàticament.">Preset por IA: próximamente. De momento la foto queda lista para mirarla y elegir el icono parecido; aún no se analiza automáticamente.</p>
+          </div>
           <fieldset class="cat-icons-wrap">
             <legend data-es="Color y patrón: toca el gato que más se parece" data-ca="Color i patró: toca el gat que més s'hi assembla">Color y patrón: toca el gato que más se parece</legend>
             <p class="registro-hint" data-es="Desliza lateralmente. Al tocar un icono se rellenan patrón, color, blanco y tipo de atigrado. Puedes corregirlos después en los selectores." data-ca="Llisca lateralment. En tocar una icona s'omplen patró, color, blanc i tipus de tigrat. Els pots corregir després als selectors.">Desliza lateralmente. Al tocar un icono se rellenan patrón, color, blanco y tipo de atigrado. Puedes corregirlos después en los selectores.</p>
@@ -992,6 +1001,8 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
   function optText(id){ var el=$("#"+id); if(!el || el.value==="desconocido" || el.value==="no_aplica") return ""; var o=el.options[el.selectedIndex]; return o ? (o.getAttribute(lang()==="ca"?"data-ca":"data-es")||o.textContent) : ""; }
   function updateCatLabel(){ var parts=["gatColorBase","gatPatron","gatTipoAtigrado","gatBlanco","gatPelo","gatTamano","gatEdad"].map(optText).filter(Boolean); var r=$("#gatRasgos").value.trim(); if(r) parts.push(r); $("#gatEtiqueta").textContent = parts.length ? ((lang()==="ca"?"Etiqueta: ":"Etiqueta: ")+parts.join(", ")) : ""; }
 
+  var fotoArchivo=$("#gatFotoArchivo"), fotoPreview=$("#gatFotoPreview");
+  if(fotoArchivo){ fotoArchivo.addEventListener("change",function(){ var f=fotoArchivo.files&&fotoArchivo.files[0]; if(!f){fotoPreview.classList.remove("on");fotoPreview.removeAttribute("src");return;} var r=new FileReader(); r.onload=function(){fotoPreview.src=r.result;fotoPreview.classList.add("on");}; r.readAsDataURL(f); }); }
   function syncCatIcons(){
     var vals={patron:$("#gatPatron").value,color:$("#gatColorBase").value,blanco:$("#gatBlanco").value,tipo:$("#gatTipoAtigrado").value};
     document.querySelectorAll(".cat-icon").forEach(function(b){
