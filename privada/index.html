@@ -444,32 +444,200 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
           <input class="f" id="gatNombre" type="text" maxlength="120" data-es-ph="Si no tiene, déjalo vacío: desconocido" data-ca-ph="Si no en té, deixa-ho buit: desconegut" placeholder="Si no tiene, déjalo vacío: desconocido">
           <div class="registro-2col">
             <div>
-              <label class="f" for="gatSexo" data-es="Sexo" data-ca="Sexe">Sexo</label>
-              <select class="f" id="gatSexo">
-                <option value="desconocido" data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
-                <option value="hembra" data-es="Hembra" data-ca="Femella">Hembra</option>
-                <option value="macho" data-es="Macho" data-ca="Mascle">Macho</option>
+              <label class="f" for="gatPatron" data-es="Patrón" data-ca="Patró">Patrón</label>
+              <select class="f" id="gatPatron">
+                <option value="solido" data-es="Sólido / liso" data-ca="Sòlid / llis">Sólido / liso</option>
+                <option value="atigrado" data-es="Atigrado / tigrado" data-ca="Tigrat">Atigrado / tigrado</option>
+                <option value="carey" data-es="Carey" data-ca="Carey">Carey</option>
+                <option value="calico" data-es="Calicó / tricolor" data-ca="Calicó / tricolor">Calicó / tricolor</option>
+                <option value="carey_atigrado" data-es="Carey atigrado / torbie" data-ca="Carey tigrat / torbie">Carey atigrado / torbie</option>
+                <option value="calico_atigrado" data-es="Calicó atigrado / caliby" data-ca="Calicó tigrat / caliby">Calicó atigrado / caliby</option>
+                <option value="bicolor" data-es="Bicolor con blanco" data-ca="Bicolor amb blanc">Bicolor con blanco</option>
+                <option value="esmoquin" data-es="Esmoquin / smoking / tuxedo" data-ca="Esmòquing / tuxedo">Esmoquin / smoking / tuxedo</option>
+                <option value="van" data-es="Van, casi todo blanco" data-ca="Van, gairebé tot blanc">Van, casi todo blanco</option>
+                <option value="point" data-es="Point / siamés" data-ca="Point / siamès">Point / siamés</option>
+                <option value="humo_sombreado" data-es="Humo / sombreado / plateado" data-ca="Fumat / ombrejat / platejat">Humo / sombreado / plateado</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
               </select>
             </div>
             <div>
-              <label class="f" for="gatEdad" data-es="Edad estimada" data-ca="Edat estimada">Edad estimada</label>
-              <input class="f" id="gatEdad" type="text" maxlength="60" data-es-ph="Ej.: unos 6 meses" data-ca-ph="Ex.: uns 6 mesos" placeholder="Ej.: unos 6 meses">
+              <label class="f" for="gatTipoAtigrado" data-es="Tipo de atigrado" data-ca="Tipus de tigrat">Tipo de atigrado</label>
+              <select class="f" id="gatTipoAtigrado">
+                <option value="rayado" data-es="Rayado / mackerel" data-ca="Ratllat / mackerel">Rayado / mackerel</option>
+                <option value="clasico" data-es="Clásico / marmoleado" data-ca="Clàssic / marbrejat">Clásico / marmoleado</option>
+                <option value="moteado" data-es="Moteado" data-ca="Motejat">Moteado</option>
+                <option value="ticked" data-es="Ticked / jaspeado fino" data-ca="Ticked / jaspiat fi">Ticked / jaspeado fino</option>
+                <option value="no_aplica" data-es="No aplica" data-ca="No s&#x27;aplica">No aplica</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
             </div>
           </div>
           <div class="registro-2col">
             <div>
-              <label class="f" for="gatCes" data-es="Estado CES" data-ca="Estat CES">Estado CES</label>
-              <select class="f" id="gatCes">
-                <option value="desconocido" data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
-                <option value="pendiente" data-es="Pendiente" data-ca="Pendent">Pendiente</option>
-                <option value="hecho" data-es="Hecho (marca en la oreja)" data-ca="Fet (marca a l'orella)">Hecho (marca en la oreja)</option>
+              <label class="f" for="gatColorBase" data-es="Color base" data-ca="Color base">Color base</label>
+              <select class="f" id="gatColorBase">
+                <option value="negro" data-es="Negro" data-ca="Negre">Negro</option>
+                <option value="gris_azul" data-es="Gris / azul" data-ca="Gris / blau">Gris / azul</option>
+                <option value="marron" data-es="Marrón / pardo" data-ca="Marró / bru">Marrón / pardo</option>
+                <option value="chocolate" data-es="Chocolate" data-ca="Xocolata">Chocolate</option>
+                <option value="naranja_rojo" data-es="Naranja / rojo / rubio" data-ca="Taronja / roig / ros">Naranja / rojo / rubio</option>
+                <option value="crema" data-es="Crema" data-ca="Crema">Crema</option>
+                <option value="blanco" data-es="Blanco" data-ca="Blanc">Blanco</option>
+                <option value="negro_naranja" data-es="Negro y naranja" data-ca="Negre i taronja">Negro y naranja</option>
+                <option value="gris_crema" data-es="Gris y crema" data-ca="Gris i crema">Gris y crema</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
               </select>
             </div>
             <div>
-              <label class="f" for="gatVisto" data-es="Última vez visto" data-ca="Última vegada vist">Última vez visto</label>
-              <input class="f" id="gatVisto" type="date">
+              <label class="f" for="gatBlanco" data-es="Blanco" data-ca="Blanc">Blanco</label>
+              <select class="f" id="gatBlanco">
+                <option value="sin_blanco" data-es="Sin blanco visible" data-ca="Sense blanc visible">Sin blanco visible</option>
+                <option value="medallon" data-es="Solo medallón en el pecho" data-ca="Només medalló al pit">Solo medallón en el pecho</option>
+                <option value="pecho_patas" data-es="Pecho y patas / calcetines" data-ca="Pit i potes / mitjons">Pecho y patas / calcetines</option>
+                <option value="cara_pecho_patas" data-es="Cara, pecho y patas" data-ca="Cara, pit i potes">Cara, pecho y patas</option>
+                <option value="mitad_blanco" data-es="Aproximadamente mitad blanco" data-ca="Aproximadament meitat blanc">Aproximadamente mitad blanco</option>
+                <option value="casi_todo_blanco" data-es="Casi todo blanco" data-ca="Gairebé tot blanc">Casi todo blanco</option>
+                <option value="todo_blanco" data-es="Todo blanco" data-ca="Tot blanc">Todo blanco</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
             </div>
           </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatPelo" data-es="Pelo" data-ca="Pèl">Pelo</label>
+              <select class="f" id="gatPelo">
+                <option value="corto" data-es="Pelo corto" data-ca="Pèl curt">Pelo corto</option>
+                <option value="semilargo" data-es="Pelo semilargo" data-ca="Pèl semillarg">Pelo semilargo</option>
+                <option value="largo" data-es="Pelo largo" data-ca="Pèl llarg">Pelo largo</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatTamano" data-es="Tamaño" data-ca="Mida">Tamaño</label>
+              <select class="f" id="gatTamano">
+                <option value="gatito" data-es="Gatito" data-ca="Gatet">Gatito</option>
+                <option value="juvenil" data-es="Juvenil" data-ca="Juvenil">Juvenil</option>
+                <option value="adulto_pequeno" data-es="Adulto pequeño" data-ca="Adult petit">Adulto pequeño</option>
+                <option value="adulto" data-es="Adulto" data-ca="Adult">Adulto</option>
+                <option value="grande" data-es="Grande" data-ca="Gran">Grande</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatSexo" data-es="Sexo estimado" data-ca="Sexe estimat">Sexo estimado</label>
+              <select class="f" id="gatSexo">
+                <option value="hembra" data-es="Hembra" data-ca="Femella">Hembra</option>
+                <option value="macho" data-es="Macho" data-ca="Mascle">Macho</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatSexoConfianza" data-es="Confianza del sexo" data-ca="Confiança del sexe">Confianza del sexo</label>
+              <select class="f" id="gatSexoConfianza">
+                <option value="confirmado_veterinario" data-es="Confirmado por veterinario" data-ca="Confirmat pel veterinari">Confirmado por veterinario</option>
+                <option value="visto_claro" data-es="Visto claro" data-ca="Vist clar">Visto claro</option>
+                <option value="probable_por_pelaje" data-es="Probable por pelaje" data-ca="Probable pel pelatge">Probable por pelaje</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatEdad" data-es="Edad aproximada" data-ca="Edat aproximada">Edad aproximada</label>
+              <select class="f" id="gatEdad">
+                <option value="recien_nacido" data-es="Recién nacido" data-ca="Acabat de néixer">Recién nacido</option>
+                <option value="2_8_semanas" data-es="2-8 semanas" data-ca="2-8 setmanes">2-8 semanas</option>
+                <option value="2_4_meses" data-es="2-4 meses" data-ca="2-4 mesos">2-4 meses</option>
+                <option value="4_6_meses" data-es="4-6 meses" data-ca="4-6 mesos">4-6 meses</option>
+                <option value="6_12_meses" data-es="6-12 meses" data-ca="6-12 mesos">6-12 meses</option>
+                <option value="adulto_joven" data-es="Adulto joven" data-ca="Adult jove">Adulto joven</option>
+                <option value="adulto" data-es="Adulto" data-ca="Adult">Adulto</option>
+                <option value="senior" data-es="Senior" data-ca="Sènior">Senior</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatOrejaMarcada" data-es="Oreja CES marcada" data-ca="Orella CES marcada">Oreja CES marcada</label>
+              <select class="f" id="gatOrejaMarcada">
+                <option value="si" data-es="Sí" data-ca="Sí">Sí</option>
+                <option value="no" data-es="No" data-ca="No">No</option>
+                <option value="no_se_ve" data-es="No se ve" data-ca="No es veu">No se ve</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatOrejaLado" data-es="Lado de la marca" data-ca="Costat de la marca">Lado de la marca</label>
+              <select class="f" id="gatOrejaLado">
+                <option value="izquierda" data-es="Izquierda" data-ca="Esquerra">Izquierda</option>
+                <option value="derecha" data-es="Derecha" data-ca="Dreta">Derecha</option>
+                <option value="ambas" data-es="Ambas" data-ca="Ambdues">Ambas</option>
+                <option value="no_aplica" data-es="No aplica" data-ca="No s&#x27;aplica">No aplica</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatCes" data-es="Estado CES" data-ca="Estat CES">Estado CES</label>
+              <select class="f" id="gatCes">
+                <option value="esterilizado_confirmado" data-es="Esterilizado confirmado" data-ca="Esterilitzat confirmat">Esterilizado confirmado</option>
+                <option value="probable_por_oreja" data-es="Probable por oreja marcada" data-ca="Probable per orella marcada">Probable por oreja marcada</option>
+                <option value="sin_marcar" data-es="Sin marcar" data-ca="Sense marcar">Sin marcar</option>
+                <option value="pendiente_captura" data-es="Pendiente de captura" data-ca="Pendent de captura">Pendiente de captura</option>
+                <option value="demasiado_pequeno" data-es="Demasiado pequeño aún" data-ca="Massa petit encara">Demasiado pequeño aún</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatOjos" data-es="Ojos" data-ca="Ulls">Ojos</label>
+              <select class="f" id="gatOjos">
+                <option value="verdes" data-es="Verdes" data-ca="Verds">Verdes</option>
+                <option value="amarillos_ambar" data-es="Amarillos / ámbar" data-ca="Grocs / ambre">Amarillos / ámbar</option>
+                <option value="azules" data-es="Azules" data-ca="Blaus">Azules</option>
+                <option value="heterocromia" data-es="Un ojo de cada color" data-ca="Un ull de cada color">Un ojo de cada color</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+            <div>
+              <label class="f" for="gatSociabilidad" data-es="Sociabilidad" data-ca="Sociabilitat">Sociabilidad</label>
+              <select class="f" id="gatSociabilidad">
+                <option value="sociable_se_deja_tocar" data-es="Sociable, se deja tocar" data-ca="Sociable, es deixa tocar">Sociable, se deja tocar</option>
+                <option value="se_acerca_no_tocar" data-es="Se acerca, no se deja tocar" data-ca="S&#x27;acosta, no es deixa tocar">Se acerca, no se deja tocar</option>
+                <option value="timido_huye" data-es="Tímido, huye" data-ca="Tímid, fuig">Tímido, huye</option>
+                <option value="feral_no_se_acerca" data-es="Feral, no se acerca" data-ca="Feral, no s&#x27;acosta">Feral, no se acerca</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <div class="registro-2col">
+            <div>
+              <label class="f" for="gatSaludVisible" data-es="Estado visible" data-ca="Estat visible">Estado visible</label>
+              <select class="f" id="gatSaludVisible">
+                <option value="sin_signos_visibles" data-es="Sin signos visibles" data-ca="Sense signes visibles">Sin signos visibles</option>
+                <option value="delgado" data-es="Se ve delgado" data-ca="Es veu prim">Se ve delgado</option>
+                <option value="sobrepeso_visible" data-es="Se ve con sobrepeso" data-ca="Es veu amb sobrepès">Se ve con sobrepeso</option>
+                <option value="pelaje_descuidado" data-es="Pelaje sucio, enredado o con calvas" data-ca="Pelatge brut, embullat o amb calbes">Pelaje sucio, enredado o con calvas</option>
+                <option value="ojos_lagrimosos_secrecion" data-es="Ojos llorosos o con secreción" data-ca="Ulls plorosos o amb secreció">Ojos llorosos o con secreción</option>
+                <option value="estornudos_mocos" data-es="Estornudos o mocos observados" data-ca="Esternuts o mocs observats">Estornudos o mocos observados</option>
+                <option value="herida_visible" data-es="Herida visible" data-ca="Ferida visible">Herida visible</option>
+                <option value="cojera" data-es="Cojea" data-ca="Coixeja">Cojea</option>
+                <option value="orejas_costras_lesiones" data-es="Costras o lesiones en orejas" data-ca="Crosta o lesions a les orelles">Costras o lesiones en orejas</option>
+                <option value="posible_embarazo" data-es="Abdomen abultado, posible embarazo" data-ca="Abdomen inflat, possible embaràs">Abdomen abultado, posible embarazo</option>
+                <option value="con_crias" data-es="Visto con crías" data-ca="Vist amb cries">Visto con crías</option>
+                <option value="no_come_apatico" data-es="No come o se ve apático" data-ca="No menja o es veu apàtic">No come o se ve apático</option>
+                <option value="desconocido" selected data-es="Desconocido" data-ca="Desconegut">Desconocido</option>
+              </select>
+            </div>
+          </div>
+          <label class="f" for="gatRasgos" data-es="Rasgos distintivos (opcional)" data-ca="Trets distintius (opcional)">Rasgos distintivos (opcional)</label>
+          <input class="f" id="gatRasgos" type="text" maxlength="300" data-es-ph="Ej.: mancha en la pata izquierda, cola corta" data-ca-ph="Ex.: taca a la pota esquerra, cua curta" placeholder="Ej.: mancha en la pata izquierda, cola corta">
+          <p class="registro-hint" id="gatEtiqueta" aria-live="polite"></p>
+          <label class="f" for="gatVisto" data-es="Última vez visto" data-ca="Última vegada vist">Última vez visto</label>
+          <input class="f" id="gatVisto" type="date">
           <label class="f" for="gatFoto" data-es="Foto (enlace, opcional)" data-ca="Foto (enllaç, opcional)">Foto (enlace, opcional)</label>
           <input class="f" id="gatFoto" type="url" maxlength="500" placeholder="https://…">
           <label class="f" for="gatNotas" data-es="Notas para la ficha (opcional)" data-ca="Notes per a la fitxa (opcional)">Notas para la ficha (opcional)</label>
@@ -785,6 +953,9 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
       .catch(function(){ msg(out, T.netErr[lang()], false); })
       .then(function(){ btn.disabled = false; });
   });
+  function optText(id){ var el=$("#"+id); if(!el || el.value==="desconocido" || el.value==="no_aplica") return ""; var o=el.options[el.selectedIndex]; return o ? (o.getAttribute(lang()==="ca"?"data-ca":"data-es")||o.textContent) : ""; }
+  function updateCatLabel(){ var parts=["gatColorBase","gatPatron","gatTipoAtigrado","gatBlanco","gatPelo","gatTamano","gatEdad"].map(optText).filter(Boolean); var r=$("#gatRasgos").value.trim(); if(r) parts.push(r); $("#gatEtiqueta").textContent = parts.length ? ((lang()==="ca"?"Etiqueta: ":"Etiqueta: ")+parts.join(", ")) : ""; }
+  ["gatPatron","gatTipoAtigrado","gatColorBase","gatBlanco","gatPelo","gatTamano","gatEdad","gatRasgos"].forEach(function(id){ $("#"+id).addEventListener("change",updateCatLabel); $("#"+id).addEventListener("input",updateCatLabel); });
   $("#formGato").addEventListener("submit", function(e){
     e.preventDefault();
     var out = $("#gatMsg"), btn = e.target.querySelector("button[type=submit]");
@@ -795,9 +966,15 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
     post({
       action:"registrar_gato", email:email, colonia_id:colonia,
       nombre:$("#gatNombre").value.trim(),
-      sexo:$("#gatSexo").value,
-      edad_estimada:$("#gatEdad").value.trim(),
-      estado_ces:$("#gatCes").value,
+      patron:$("#gatPatron").value, tipo_atigrado:$("#gatTipoAtigrado").value,
+      color_base:$("#gatColorBase").value, blanco:$("#gatBlanco").value,
+      pelo:$("#gatPelo").value, tamano:$("#gatTamano").value,
+      sexo:$("#gatSexo").value, sexo_confianza:$("#gatSexoConfianza").value,
+      edad_estimada:$("#gatEdad").value,
+      oreja_marcada:$("#gatOrejaMarcada").value, oreja_lado:$("#gatOrejaLado").value,
+      estado_ces:$("#gatCes").value, ojos:$("#gatOjos").value,
+      sociabilidad:$("#gatSociabilidad").value, salud_visible:$("#gatSaludVisible").value,
+      rasgos_distintivos:$("#gatRasgos").value.trim(),
       ultima_vez_visto:$("#gatVisto").value,
       foto_url:$("#gatFoto").value.trim(),
       notas:$("#gatNotas").value.trim()
@@ -805,8 +982,8 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:.87rem;line-height:1.6;
       .then(function(data){
         if(data && data.ok){
           msg(out, T.catOk[lang()], true);
-          ["gatNombre","gatEdad","gatVisto","gatFoto","gatNotas"].forEach(function(id){ $("#"+id).value = ""; });
-          $("#gatSexo").value = "desconocido"; $("#gatCes").value = "desconocido";
+          ["gatNombre","gatVisto","gatFoto","gatNotas","gatRasgos"].forEach(function(id){ $("#"+id).value = ""; });
+          ["gatPatron","gatTipoAtigrado","gatColorBase","gatBlanco","gatPelo","gatTamano","gatSexo","gatSexoConfianza","gatEdad","gatOrejaMarcada","gatOrejaLado","gatCes","gatOjos","gatSociabilidad","gatSaludVisible"].forEach(function(id){ $("#"+id).value = "desconocido"; }); updateCatLabel();
         } else {
           msg(out, (data && data.error) || T.netErr[lang()], false);
         }
