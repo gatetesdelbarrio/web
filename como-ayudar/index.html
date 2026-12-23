@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Cómo ayudar a Gatetes del Barrio y Maullidos Urbanos: PayPal, Teaming, voluntariado, acogida y difusión en Sant Pere de Ribes.">
+<link rel="icon" type="image/png" href="logo.png"><title>Cómo ayudar — Gatetes del Barrio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#00A3D8;--cyan-dark:#0077A3;--cyan-soft:#E1F3FB;--ink:#101418;--ink-soft:#3D4A54;--bg:#fff;--bg-soft:#F2F8FB;--card:#fff;--line:#D8E6EE;--shadow:0 10px 30px rgba(0,119,163,.12);--radius:22px}
+@media(prefers-color-scheme:dark){:root{--cyan:#22B8EC;--cyan-dark:#5CCBF2;--cyan-soft:#0C2E3E;--ink:#F2F7FA;--ink-soft:#B9CBD6;--bg:#0B161C;--bg-soft:#0F1F28;--card:#12262F;--line:#1E3A47;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.12;margin:0}a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0}.brand{display:flex;align-items:center;text-decoration:none}
+.logo{height:60px;width:auto;background:#fff;border-radius:14px;padding:4px 9px;object-fit:contain}
+nav.main{margin-left:auto;display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{text-decoration:none;font-weight:800;font-size:.95rem;padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover,nav.main a[aria-current]{background:var(--cyan-soft);color:var(--cyan-dark)}
+nav.main a.cta-nav{background:var(--cyan);color:#fff}
+.lang{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-left:8px}
+.lang button{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-weight:800;font-size:.82rem;padding:8px 13px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--cyan);color:#fff}
+@media(max-width:760px){.logo{height:50px}nav.main a{display:none}nav.main a.cta-nav{display:inline-flex}}
+.hero{background:linear-gradient(180deg,var(--cyan-soft),var(--bg) 88%);padding:48px 0 36px}
+.kicker{font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.8rem;color:var(--cyan-dark);margin:0 0 10px}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem)}.lead{font-size:1.12rem;color:var(--ink-soft);max-width:44rem;margin:16px 0 0}
+section.block{padding:44px 0}section.alt{background:var(--bg-soft)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow)}
+.card h2,.card h3{font-size:1.45rem;margin-bottom:10px}.card p{color:var(--ink-soft);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px;min-height:52px}
+.btn-primary{background:var(--cyan);color:#fff}.btn-primary:hover{background:var(--cyan-dark)}
+.btn-ghost{background:transparent;color:var(--cyan-dark);border:2.5px solid var(--cyan)}
+.tag{display:inline-block;background:var(--cyan-soft);color:var(--cyan-dark);font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.qr{text-align:center}.qr img{width:min(320px,100%);margin:0 auto;border-radius:20px}.qr figcaption{color:var(--ink-soft);font-size:.92rem;margin-top:12px}
+.note{background:var(--cyan-soft);border-radius:var(--radius);padding:24px}.note p{margin:0;color:var(--ink-soft)}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--ink-soft)}
+</style></head><body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="/" aria-label="Gatetes del Barrio, inicio"><img class="logo" src="logo.png" alt="Logo de Gatetes del Barrio: tres gatos sobre un círculo cian"></a>
+<nav class="main" aria-label="Navegación principal">
+<a href="/adopciones/" data-es="Adopciones" data-ca="Adopcions">Adopciones</a><a href="/blog/">Blog</a>
+<a href="/veterinarios/" data-es="Veterinarios" data-ca="Veterinaris">Veterinarios</a>
+<a class="cta-nav" href="/como-ayudar/" aria-current="page" data-es="Cómo ayudar" data-ca="Com ajudar">Cómo ayudar</a>
+<span class="lang" role="group" aria-label="Idioma / Idioma"><button type="button" id="lang-es" aria-pressed="true">ES</button><button type="button" id="lang-ca" aria-pressed="false">CA</button></span>
+</nav></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<p class="kicker" data-es="Cómo ayudar" data-ca="Com ajudar">Cómo ayudar</p>
+<h1 data-es="Cada patita cuenta" data-ca="Cada poteta compta">Cada patita cuenta</h1>
+<p class="lead" data-es="Gatetes del Barrio somos alimentadores registrados de Mas Alba que colaboramos con Maullidos Urbanos Save Me, la asociación oficial. Difundimos y colaboramos en adopciones; la valoración y formalización corresponde a la asociación. Puedes ayudar con dinero, tiempo, acogida o difusión." data-ca="Gatetes del Barrio som alimentadors registrats de Mas Alba que col·laborem amb Maullidos Urbanos Save Me, l'associació oficial. Difonem i col·laborem en adopcions; la valoració i formalització correspon a l'associació. Pots ajudar amb diners, temps, acollida o difusió.">Gatetes del Barrio somos alimentadores registrados de Mas Alba que colaboramos con Maullidos Urbanos Save Me, la asociación oficial. Difundimos y colaboramos en adopciones; la valoración y formalización corresponde a la asociación. Puedes ayudar con dinero, tiempo, acogida o difusión.</p>
+</div></div>
+<section class="block"><div class="wrap"><div class="grid">
+<article class="card"><span class="tag">Gatetes del Barrio</span>
+<h2 data-es="Aporta con PayPal" data-ca="Aporta amb PayPal">Aporta con PayPal</h2>
+<p data-es="Para comida, higiene y cuidados de los gatos que atendemos en Mas Alba. Aporta solo si puedes; compartir también ayuda." data-ca="Per a menjar, higiene i cures dels gats que atenem a Mas Alba. Aporta només si pots; compartir també ajuda.">Para comida, higiene y cuidados de los gatos que atendemos en Mas Alba. Aporta solo si puedes; compartir también ayuda.</p>
+<a class="btn btn-primary" href="http://paypal.me/gatetesdelbarrio" target="_blank" rel="noopener" data-es="Donar con PayPal" data-ca="Donar amb PayPal">Donar con PayPal</a></article>
+<article class="card"><span class="tag">Maullidos Urbanos</span>
+<h2 data-es="1 € al mes en Teaming" data-ca="1 € al mes a Teaming">1 € al mes en Teaming</h2>
+<p data-es="Apoya directamente a Maullidos Urbanos Save Me, la asociación oficial con la que colaboramos, con una aportación mensual pequeña y constante." data-ca="Dona suport directament a Maullidos Urbanos Save Me, l'associació oficial amb què col·laborem, amb una aportació mensual petita i constant.">Apoya directamente a Maullidos Urbanos Save Me, la asociación oficial con la que colaboramos, con una aportación mensual pequeña y constante.</p>
+<a class="btn btn-primary" href="https://www.teaming.net/maullidosurbanossaveme" target="_blank" rel="noopener" data-es="Unirme en Teaming" data-ca="Unir-me a Teaming">Unirme en Teaming</a></article>
+<article class="card qr"><span class="tag">Maullidos Urbanos</span>
+<h2 data-es="Escanea su QR" data-ca="Escaneja el seu QR">Escanea su QR</h2>
+<figure style="margin:0"><img src="qr-maullidos.jpg" alt="Código QR de Maullidos Urbanos Save Me">
+<figcaption data-es="QR publicado por Maullidos Urbanos. Si no puedes escanearlo, entra en su Instagram." data-ca="QR publicat per Maullidos Urbanos. Si no el pots escanejar, entra al seu Instagram.">QR publicado por Maullidos Urbanos. Si no puedes escanearlo, entra en su Instagram.</figcaption></figure>
+<p style="margin-top:16px"><a class="btn btn-ghost" href="https://www.instagram.com/maullidosurbanos.saveme" target="_blank" rel="noopener">@maullidosurbanos.saveme</a></p></article>
+</div></div></section>
+<section class="block alt"><div class="wrap"><div class="grid">
+<article class="card"><h3 data-es="Voluntariado" data-ca="Voluntariat">Voluntariado</h3>
+<p data-es="Ayuda con alimentación, transporte, mercadillos, difusión o mantenimiento de colonias, siempre coordinado con el equipo y sin publicar ubicaciones exactas." data-ca="Ajuda amb alimentació, transport, mercadets, difusió o manteniment de colònies, sempre coordinat amb l'equip i sense publicar ubicacions exactes.">Ayuda con alimentación, transporte, mercadillos, difusión o mantenimiento de colonias, siempre coordinado con el equipo y sin publicar ubicaciones exactas.</p></article>
+<article class="card"><h3 data-es="Casa de acogida" data-ca="Casa d'acollida">Casa de acogida</h3>
+<p data-es="Un rincón tranquilo unos días puede cambiar una vida. La acogida se coordina con Maullidos Urbanos, que valora cada caso." data-ca="Un racó tranquil uns dies pot canviar una vida. L'acollida es coordina amb Maullidos Urbanos, que valora cada cas.">Un rincón tranquilo unos días puede cambiar una vida. La acogida se coordina con Maullidos Urbanos, que valora cada caso.</p></article>
+<article class="card"><h3 data-es="Difusión" data-ca="Difusió">Difusión</h3>
+<p data-es="Comparte adopciones, avisos y mercadillos. Si ves un gato que necesita ayuda, avísanos con zona general y foto si puedes, sin ubicación exacta pública." data-ca="Comparteix adopcions, avisos i mercadets. Si veus un gat que necessita ajuda, avisa'ns amb zona general i foto si pots, sense ubicació exacta pública.">Comparte adopciones, avisos y mercadillos. Si ves un gato que necesita ayuda, avísanos con zona general y foto si puedes, sin ubicación exacta pública.</p></article>
+</div>
+<div class="note" style="margin-top:22px">
+<h3 data-es="Escríbenos sin datos sensibles" data-ca="Escriu-nos sense dades sensibles">Escríbenos sin datos sensibles</h3>
+<p data-es="Para voluntariado o acogida, mándanos un mensaje directo en Instagram contando solo tu zona general, disponibilidad y qué te gustaría hacer. No envíes DNI, dirección exacta ni datos bancarios por mensaje." data-ca="Per a voluntariat o acollida, envia'ns un missatge directe a Instagram explicant només la teva zona general, disponibilitat i què t'agradaria fer. No enviïs DNI, adreça exacta ni dades bancàries per missatge.">Para voluntariado o acogida, mándanos un mensaje directo en Instagram contando solo tu zona general, disponibilidad y qué te gustaría hacer. No envíes DNI, dirección exacta ni datos bancarios por mensaje.</p>
+<p style="margin-top:16px"><a class="btn btn-primary" href="https://www.instagram.com/gatetesdelbarrio/" target="_blank" rel="noopener" data-es="Mensaje a @gatetesdelbarrio" data-ca="Missatge a @gatetesdelbarrio">Mensaje a @gatetesdelbarrio</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<p data-es="Gatetes del Barrio · Alimentadores colaboradores de Maullidos Urbanos Save Me · Sant Pere de Ribes" data-ca="Gatetes del Barrio · Alimentadors col·laboradors de Maullidos Urbanos Save Me · Sant Pere de Ribes">Gatetes del Barrio · Alimentadores colaboradores de Maullidos Urbanos Save Me · Sant Pere de Ribes</p>
+<p><a href="/adopciones/" data-es="Adopciones" data-ca="Adopcions">Adopciones</a> · <a href="/blog/">Blog</a> · <a href="/veterinarios/" data-es="Veterinarios" data-ca="Veterinaris">Veterinarios</a></p>
+</div></footer>
+<script>
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-es]').forEach(function(el){el.textContent=el.dataset[l]});document.getElementById('lang-es').setAttribute('aria-pressed',l==='es');document.getElementById('lang-ca').setAttribute('aria-pressed',l==='ca');try{localStorage.setItem('gatetes-lang',l)}catch(e){}}
+document.getElementById('lang-es').onclick=function(){setLang('es')};
+document.getElementById('lang-ca').onclick=function(){setLang('ca')};
+try{if(localStorage.getItem('gatetes-lang')==='ca')setLang('ca')}catch(e){}
+</script></body></html>
